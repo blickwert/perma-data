@@ -122,11 +122,11 @@ PAGES = {
         "content_title": "Inhalte und Ablauf",
         "modules": [
             ("Modul 1 Grundlagen der Positiven Psychologie",
-             "Du lernst zentrale Modelle, das PERMA-Modell und erste positive Interventionen kennen. Verfahren zur Erfassung von Stärken, positiven Emotionen und Wohlbefinden helfen dir, Ausgangslagen zu verstehen. Gemeinsam ordnen wir Ergebnisse und wissenschaftliche Aussagen ein."),
+             "Was macht für dich einen guten Tag aus, selbst wenn er anstrengend war? Mit den fünf Bausteinen des PERMA-Modells von Martin Seligman erkundest du, was zu deinem Wohlbefinden beiträgt. Du erfährst, wie die Positive Psychologie entstanden ist und welche Rolle das Gehirn für unser Wohlbefinden spielt. Du probierst erste Übungen aus, lernst dein Wohlbefinden mit einem Fragebogen einzuschätzen und wählst eine Frage aus deinem Alltag oder Beruf für dein Praxisprojekt."),
             ("Modul 2 PERMA und die Bausteine des Wohlbefindens",
-             "Du beschäftigst dich mit positiven Emotionen, Engagement und Charakterstärken, Beziehungen und Kommunikation sowie Sinn und persönlichen Zielen. Übungen zu Achtsamkeit und Resilienz machen erfahrbar, wie sich diese Themen im Alltag aufgreifen lassen."),
+             "„Ich hab die Zusage!“ Was sagst du nach dem ersten „Gratuliere“? Im Gespräch probierst du aus, wie du die Freude deines Gegenübers teilen und eure Beziehung stärken kannst. Du erkundest, bei welchen Tätigkeiten du die Zeit vergisst und welche deiner Charakterstärken dabei zum Vorschein kommen. An eigenen Erfahrungen arbeitest du heraus, was dir in schwierigen Situationen Halt gibt und wann Humor dir einen neuen Blick auf die Dinge ermöglicht."),
             ("Modul 3 Positive Psychologie in der Praxis",
-             "Du überträgst das Gelernte auf Coaching, Bildung, Gesundheitsförderung oder Arbeitswelt. Dafür entwickelst und erprobst du ein eigenes Projekt. Peergruppen und Abschlusspräsentation geben Raum für Rückmeldungen und die Reflexion deiner Erfahrungen."),
+             "„Was ist uns diese Woche gut gelungen?“ Mit dieser Frage könntest du eine Teambesprechung eröffnen und beobachten, wie sich das Gespräch entwickelt. Für dein Praxisprojekt wählst du ein Anliegen, das dir persönlich oder beruflich wichtig ist. Du spielst mögliche Wege zum Ziel durch und erprobst einen davon. Wenn etwas anders läuft als geplant, übst du, kurz innezuhalten und mit dir selbst so verständnisvoll umzugehen wie mit einem Menschen, der dir nahesteht. In der Peergruppe und im Gruppencoaching besprichst du deine Erfahrungen. Zum Abschluss stellst du vor, was sich für dich bewährt hat."),
         ],
         "scope_title": "Umfang und Abschluss",
         "scope": [

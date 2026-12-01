@@ -23,15 +23,15 @@ declare(strict_types=1);
 <!-- /wp:group --><!-- wp:group {"className":"bw-accordion-list"} -->
 <div class="wp-block-group bw-accordion-list"><!-- wp:details {"className":"bw-accordion"} -->
 <details class="wp-block-details bw-accordion"><summary>Modul 1 Grundlagen der Positiven Psychologie</summary><!-- wp:paragraph {"className":"bw-text"} -->
-<p class="bw-text">Du lernst zentrale Modelle, das PERMA-Modell und erste positive Interventionen kennen. Verfahren zur Erfassung von Stärken, positiven Emotionen und Wohlbefinden helfen dir, Ausgangslagen zu verstehen. Gemeinsam ordnen wir Ergebnisse und wissenschaftliche Aussagen ein.</p>
+<p class="bw-text">Was macht für dich einen guten Tag aus, selbst wenn er anstrengend war? Mit den fünf Bausteinen des PERMA-Modells von Martin Seligman erkundest du, was zu deinem Wohlbefinden beiträgt. Du erfährst, wie die Positive Psychologie entstanden ist und welche Rolle das Gehirn für unser Wohlbefinden spielt. Du probierst erste Übungen aus, lernst dein Wohlbefinden mit einem Fragebogen einzuschätzen und wählst eine Frage aus deinem Alltag oder Beruf für dein Praxisprojekt.</p>
 <!-- /wp:paragraph --></details>
 <!-- /wp:details --><!-- wp:details {"className":"bw-accordion"} -->
 <details class="wp-block-details bw-accordion"><summary>Modul 2 PERMA und die Bausteine des Wohlbefindens</summary><!-- wp:paragraph {"className":"bw-text"} -->
-<p class="bw-text">Du beschäftigst dich mit positiven Emotionen, Engagement und Charakterstärken, Beziehungen und Kommunikation sowie Sinn und persönlichen Zielen. Übungen zu Achtsamkeit und Resilienz machen erfahrbar, wie sich diese Themen im Alltag aufgreifen lassen.</p>
+<p class="bw-text">„Ich hab die Zusage!“ Was sagst du nach dem ersten „Gratuliere“? Im Gespräch probierst du aus, wie du die Freude deines Gegenübers teilen und eure Beziehung stärken kannst. Du erkundest, bei welchen Tätigkeiten du die Zeit vergisst und welche deiner Charakterstärken dabei zum Vorschein kommen. An eigenen Erfahrungen arbeitest du heraus, was dir in schwierigen Situationen Halt gibt und wann Humor dir einen neuen Blick auf die Dinge ermöglicht.</p>
 <!-- /wp:paragraph --></details>
 <!-- /wp:details --><!-- wp:details {"className":"bw-accordion"} -->
 <details class="wp-block-details bw-accordion"><summary>Modul 3 Positive Psychologie in der Praxis</summary><!-- wp:paragraph {"className":"bw-text"} -->
-<p class="bw-text">Du überträgst das Gelernte auf Coaching, Bildung, Gesundheitsförderung oder Arbeitswelt. Dafür entwickelst und erprobst du ein eigenes Projekt. Peergruppen und Abschlusspräsentation geben Raum für Rückmeldungen und die Reflexion deiner Erfahrungen.</p>
+<p class="bw-text">„Was ist uns diese Woche gut gelungen?“ Mit dieser Frage könntest du eine Teambesprechung eröffnen und beobachten, wie sich das Gespräch entwickelt. Für dein Praxisprojekt wählst du ein Anliegen, das dir persönlich oder beruflich wichtig ist. Du spielst mögliche Wege zum Ziel durch und erprobst einen davon. Wenn etwas anders läuft als geplant, übst du, kurz innezuhalten und mit dir selbst so verständnisvoll umzugehen wie mit einem Menschen, der dir nahesteht. In der Peergruppe und im Gruppencoaching besprichst du deine Erfahrungen. Zum Abschluss stellst du vor, was sich für dich bewährt hat.</p>
 <!-- /wp:paragraph --></details>
 <!-- /wp:details --></div>
 <!-- /wp:group --><!-- wp:group {"className":"bw-card bw-card\u002d\u002dplain"} -->
