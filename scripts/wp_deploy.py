@@ -203,14 +203,7 @@ def cookies(site: Site):
     for k in ("showMore", "showLess"):
         ao["preferenceCenter"]["elements"][k]["styles"] = {"color": navy}
     ao["manualLinks"]["styles"] = {"color": navy}
-    # Schriften, Rundungen und Schatten über die Theme-Variablen (tokens.css)
-    p["meta"]["customCSS"] = (
-        ".cky-consent-container .cky-consent-bar,.cky-modal .cky-preference-center{font-family:var(--bw-font-body);border-radius:var(--bw-radius-card);box-shadow:var(--bw-shadow-pop)}"
-        ".cky-title,.cky-preference-title{font-family:var(--bw-font-heading);font-weight:var(--bw-fw-medium)}"
-        ".cky-notice-des a,.cky-preference-content-wrapper a{color:inherit;text-decoration:underline}"
-        ".cky-btn{border-radius:var(--bw-radius-pill);font-family:var(--bw-font-body);font-weight:var(--bw-fw-medium)}"
-        ".cky-btn:focus-visible{outline:2px solid var(--bw-blue);outline-offset:2px}"
-    )
+    p["meta"]["customCSS"] = ""  # nur Bezahlversion; Schrift, Rundungen, Schatten stehen im Theme (components.css)
     b["contents"] = {lang: {
         "notice": {"elements": {"title": t["title"], "description": "<p>" + t["text"].format(link=link) + "</p>", "privacyLink": "",
                                 "buttons": {"elements": {"accept": t["accept"], "reject": "", "settings": t["details"], "readMore": "", "donotSell": ""}},

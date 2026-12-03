@@ -46,3 +46,4 @@ Details: `docs/WP-THEME.md`.
    - Social Media: Instagram, Facebook und LinkedIn im Footer (`SOCIAL` in `scripts/v2b_content.py`).
 5. **Offene Inhalte:** Trainerfotos, ECQA-Logo, Termine, Orte, Fristen, Zertifizierungsgebühren.
 6. **Live-Seite:** Suchmaschinen zulassen (Einstellungen › Lesen), Brevo-Webhook auf die Live-Adresse („Brevo einrichten“ erneut ausführen), `WP_DEBUG` aus.
+7. **Cookie-Hinweis:** CookieYes eingerichtet (03.12.2026, siehe `WP-THEME.md`); Datenschutzerklärung beschreibt das Cookie `cookieyes-consent`.
