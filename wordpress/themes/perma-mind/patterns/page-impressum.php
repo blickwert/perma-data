@@ -92,7 +92,7 @@ declare(strict_types=1);
 <!-- /wp:paragraph --><!-- wp:heading {"anchor":"bildnachweis"} -->
 <h2 id="bildnachweis" class="wp-block-heading">Bildnachweis</h2>
 <!-- /wp:heading --><!-- wp:paragraph -->
-<p>Titelbild (Steinmandl im Sonnenaufgang): <mark class="bw-placeholder">[Quelle bzw. Fotograf:in oder „KI-generiert“]</mark><br>Porträt Dr. Martin Wammerl: <a href="https://www.stiefkind.at/">Stiefkind</a><br>Porträt Mag. Michael Wohlkönig: <mark class="bw-placeholder">[Fotograf:in]</mark><br>Foto Martin Wammerl und Martin Seligman, Rosenheim 2014: privat<br>Foto Michael Wohlkönig und Mihály Csíkszentmihályi, Berlin 2014: privat<br>Fotos IPPA-Weltkongresse Orlando 2015 und Vancouver 2023: <mark class="bw-placeholder">[Fotograf:in bzw. privat]</mark></p>
+<p>Titelbild (Steinmandl im Sonnenaufgang): <mark class="bw-placeholder">[Quelle bzw. Fotograf:in oder „KI-generiert“]</mark><br>Porträt Dr. Martin Wammerl: Bernadette Sattler-Remling, <a href="https://www.stiefkind.at/">Stiefkind Fotografie OG</a><br>Porträt Mag. Michael Wohlkönig: Mag. Regina Pfeifer<br>Foto Martin Wammerl und Martin Seligman, Rosenheim 2014: privat<br>Foto Michael Wohlkönig und Mihály Csíkszentmihályi, Berlin 2014: privat<br>Fotos IPPA-Weltkongresse Orlando 2015 und Vancouver 2023: <mark class="bw-placeholder">[Fotograf:in bzw. privat]</mark></p>
 <!-- /wp:paragraph --><!-- wp:paragraph {"className":"bw-prose__date"} -->
 <p class="bw-prose__date">Stand: November 2026</p>
 <!-- /wp:paragraph -->
