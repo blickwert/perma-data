@@ -32,8 +32,10 @@ Details: `docs/WP-THEME.md`.
 1. **Hoster:** Seiten-Cache (Antwortzeit derzeit 0,7 s), HTTP/2, Cache-Dauer für Bilder, CSS, JS.
 2. **Turnstile-Schlüssel** in Contact Form 7 › Integration (Auftraggeber).
 3. **Empfänger** der Formular-Mails auf `info@perma-academy.at` umstellen (PERMA Kontakte › Einstellungen).
-4. **Rechtstexte:** Entwürfe sind vorgeschrieben (`content/rechtstexte/impressum.html`, `datenschutz.html`, abgestimmt auf die Technik der Website: Kontaktdatenbank, Brevo, Turnstile, lokale Schriften, keine Tracking-Cookies). Offen: gelb markierte Angaben (Rechtsform, Firmenbuch, UID, Gewerbe, Hoster, Speicherfristen, Brevo-Öffnungsstatistik, Bildnachweis) ergänzen und rechtlich prüfen lassen.
+4. **Rechtstexte:** Entwürfe sind vorgeschrieben (`content/rechtstexte/impressum.html`, `datenschutz.html`, abgestimmt auf die Technik der Website: Kontaktdatenbank, Brevo, Turnstile, lokale Schriften, keine Tracking-Cookies). Offen: gelb markierte Angaben (Rechtsform, Firmenbuch, UID, Gewerbe, Speicherfristen, Brevo-Öffnungsstatistik, Bildnachweis) ergänzen und rechtlich prüfen lassen.
    - **AGB** (`content/rechtstexte/agb.html`, Seite `/agb/`): Arbeitsfassung vom 22.11.2026 (ohne internen Vermerk). Laut Academy erst nach ausdrücklicher Freigabe und OG-Eintragung veröffentlichen: **vor dem Livegang Seite auf Entwurf stellen und Footer-Link entfernen**, falls bis dahin keine Freigabe vorliegt.
+   - Datenschutz: Hosting bei easyname GmbH, Serverstandort Wien (eingetragen 03.12.2026).
+   - AGB bleiben laut Auftraggeber (03.12.2026) veröffentlicht.
    - Datenschutz: gemeinsame Verantwortung (Art. 26 DSGVO) eingetragen, gilt nach beiderseitiger Bestätigung der Vereinbarung.
    - Impressum: Websitebetreiber Mag. Michael Wohlkönig bis zur OG-Eintragung.
    - Formular-Empfänger seit 24.11.2026 info@perma-academy.at.
