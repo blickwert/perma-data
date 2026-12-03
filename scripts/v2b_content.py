@@ -412,3 +412,30 @@ LIST = {
 }
 
 PRIVACY_NOTE = "Informationen zur Verarbeitung deiner Angaben findest du in unserer {link}."
+
+# Cookie-Hinweis (Plugin CookieYes, lokal ohne CookieYes-Konto). Die Website setzt nur technisch notwendige Cookies,
+# daher nur ein Hinweis mit „Verstanden“ und „Details“, keine Auswahl. Übertragen mit wp_deploy.py cookies.
+COOKIES = {
+    "title": "Cookies auf dieser Website",
+    "text": "Wir verwenden nur Cookies, die für den Betrieb der Website nötig sind, zum Beispiel um zu speichern, dass du diesen Hinweis gesehen hast. Cookies für Statistik, Werbung oder Tracking setzen wir nicht ein. Mehr dazu in unserer {link}.",
+    "accept": "Verstanden",
+    "details": "Details",
+    "detail_title": "Cookies auf dieser Website",
+    "detail_text": "Hier siehst du, welche Cookies wir verwenden. Alle sind technisch notwendig und lassen sich deshalb nicht abschalten.",
+    "always_active": "Immer aktiv",
+    "show_more": "Mehr anzeigen",
+    "show_less": "Weniger anzeigen",
+    "close": "Schließen",
+    "table": {"id": "Cookie", "duration": "Dauer", "description": "Beschreibung", "empty": "Keine Cookies vorhanden."},
+    "categories": {
+        "necessary": ("Notwendig", "Diese Cookies braucht die Website, um zu funktionieren. Sie enthalten keine Angaben, mit denen man dich persönlich erkennen kann."),
+        "functional": ("Funktional", "Werden derzeit nicht verwendet."),
+        "analytics": ("Statistik", "Werden derzeit nicht verwendet."),
+        "performance": ("Leistung", "Werden derzeit nicht verwendet."),
+        "advertisement": ("Werbung", "Werden derzeit nicht verwendet."),
+    },
+    "list": [
+        {"name": "cookieyes-consent", "category": "necessary", "duration": "1 Jahr",
+         "description": "Speichert, dass du den Cookie-Hinweis gesehen hast, damit er nicht bei jedem Besuch erscheint."},
+    ],
+}

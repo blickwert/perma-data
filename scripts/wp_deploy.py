@@ -5,6 +5,7 @@
     python3 scripts/wp_deploy.py --site perma install    # ZIPs installieren und aktivieren (überschreibt)
     python3 scripts/wp_deploy.py --site perma pages      # Seiten aus wordpress/content anlegen/aktualisieren, Startseite setzen
     python3 scripts/wp_deploy.py --site perma seo        # Seitentitel und Meta-Beschreibungen für Yoast SEO setzen
+    python3 scripts/wp_deploy.py --site perma cookies    # Cookie-Hinweis (CookieYes): Texte, Farben, Cookie-Liste
     python3 scripts/wp_deploy.py --site perma all
 
 Zugangsdaten aus Umgebungsvariablen (nie ins Repo): WP_<SITE>_URL, WP_<SITE>_USER, WP_<SITE>_APP_PASSWORD,
@@ -122,10 +123,116 @@ def seo(site: Site):
         print(f"{p['slug']:34} {p['seo_title']}")
 
 
+def cookies(site: Site):
+    """CookieYes (ohne Konto, lokal) einrichten: Deutsch, Hinweis ohne Auswahl, Farben aus den Tokens, Cookie-Liste.
+
+    Die Website setzt nur technisch notwendige Cookies. Daher: nur „Verstanden“ und „Details“, keine Ablehnen-Schaltfläche,
+    keine Einwilligungsprotokolle, kein Symbol zum erneuten Öffnen, ungenutzte Kategorien ausgeblendet.
+    """
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import v2b_content as C
+    t = C.COOKIES
+    col = json.loads((ROOT / "tokens/tokens.v2.json").read_text("utf-8"))["color"]
+    navy, white, mist, silver = col["navy"], col["white"], col["mist"], col["silver"]
+    lang = "de"
+    # CookieYes prüft bei Änderungen ein REST-Nonce (X-WP-Nonce) wie im Browser; die Bridge stellt es für Administratoren aus.
+    try:
+        site.headers["X-WP-Nonce"] = site.call("GET", "bw-bridge/v1/rest-nonce")["nonce"]
+    except SystemExit:
+        sys.exit("cookies: Bridge ohne Route rest-nonce – CookieYes lässt sich so nicht einstellen (Bridge aktualisieren).")
+    link = '<a href="/datenschutz/#cookies">Datenschutzerklärung</a>'
+
+    # Einstellungen: Sprache Deutsch, keine Einwilligungsprotokolle (es gibt nichts einzuwilligen)
+    st = site.call("GET", "cky/v1/settings")
+    st["languages"] = {"selected": [lang], "default": lang}
+    st["consent_logs"] = {"status": False}
+    site.call("POST", "cky/v1/settings", st)
+
+    # Kategorien: Namen und Beschreibungen, ungenutzte ausblenden
+    cats = {c["slug"]: c for c in site.call("GET", "cky/v1/cookies/categories")}
+    for slug, (name, desc) in t["categories"].items():
+        c = cats[slug]
+        c.update({"name": {lang: name}, "description": {lang: f"<p>{desc}</p>"}, "visibility": slug == "necessary"})
+        c.pop("cookie_list", None)
+        site.call("POST", f"cky/v1/cookies/categories/{c['id']}", c)
+
+    # Cookie-Liste: vorhandene Einträge gleichen Namens ersetzen
+    existing = {k["name"]: k for k in site.call("GET", "cky/v1/cookies")}
+    for k in t["list"]:
+        body = {"name": k["name"], "slug": k["name"], "category": cats[k["category"]]["id"], "domain": urllib.parse.urlparse(site.url).hostname,
+                "duration": {lang: k["duration"]}, "description": {lang: k["description"]}, "language": lang, "type": 0, "discovered": False}
+        if k["name"] in existing:
+            site.call("POST", f"cky/v1/cookies/{existing[k['name']]['id']}", body)
+        else:
+            site.call("POST", "cky/v1/cookies", body)
+
+    # Banner (DSGVO): Aufbau und Farben
+    b = next(x for x in site.call("GET", "cky/v1/banners") if x["properties"]["settings"]["applicableLaw"] == "gdpr")
+    p = b["properties"]
+    p["settings"].update({"type": "box", "position": "bottom-left", "theme": "light", "languages": {"default": lang, "selected": [lang]},
+                          "consentExpiry": {"status": True, "value": "365"}})
+    cfg = p["config"]
+    btn = lambda solid: {"color": white if solid else navy, "background-color": navy if solid else "transparent", "border-color": navy}
+    n = cfg["notice"]
+    n["styles"] = {"background-color": white, "border-color": mist}
+    n["elements"]["title"]["styles"] = {"color": navy}
+    n["elements"]["description"]["styles"] = {"color": navy}
+    nb = n["elements"]["buttons"]["elements"]
+    nb["accept"]["styles"] = btn(True)
+    nb["reject"]["status"] = False
+    nb["settings"]["styles"] = btn(False)
+    nb["readMore"]["status"] = False
+    n["elements"]["closeButton"]["status"] = False
+    pc = cfg["preferenceCenter"]
+    pc["styles"] = {"color": navy, "background-color": white, "border-color": mist}
+    for k in ("title", "description"):
+        pc["elements"][k]["styles"] = {"color": navy}
+    for k in ("title", "description"):
+        pc["elements"]["categories"]["elements"][k]["styles"] = {"color": navy}
+    pc["elements"]["categories"]["elements"]["toggle"]["states"] = {"active": {"styles": {"background-color": navy}}, "inactive": {"styles": {"background-color": silver}}}
+    pb = pc["elements"]["buttons"]["elements"]
+    pb["accept"]["styles"] = btn(True)
+    pb["reject"]["status"] = False
+    pb["save"]["status"] = False
+    pc["elements"]["poweredBy"]["status"] = False
+    cfg["categoryPreview"]["status"] = False
+    cfg["revisitConsent"]["status"] = False
+    cfg["auditTable"]["styles"] = {"color": navy, "background-color": col["off_white"], "border-color": mist}
+    ao = cfg["accessibilityOverrides"]["elements"]
+    ao["preferenceCenter"]["elements"]["alwaysActive"]["styles"] = {"color": col["green_deep"]}
+    for k in ("showMore", "showLess"):
+        ao["preferenceCenter"]["elements"][k]["styles"] = {"color": navy}
+    ao["manualLinks"]["styles"] = {"color": navy}
+    # Schriften, Rundungen und Schatten über die Theme-Variablen (tokens.css)
+    p["meta"]["customCSS"] = (
+        ".cky-consent-container .cky-consent-bar,.cky-modal .cky-preference-center{font-family:var(--bw-font-body);border-radius:var(--bw-radius-card);box-shadow:var(--bw-shadow-pop)}"
+        ".cky-title,.cky-preference-title{font-family:var(--bw-font-heading);font-weight:var(--bw-fw-medium)}"
+        ".cky-notice-des a,.cky-preference-content-wrapper a{color:inherit;text-decoration:underline}"
+        ".cky-btn{border-radius:var(--bw-radius-pill);font-family:var(--bw-font-body);font-weight:var(--bw-fw-medium)}"
+        ".cky-btn:focus-visible{outline:2px solid var(--bw-blue);outline-offset:2px}"
+    )
+    b["contents"] = {lang: {
+        "notice": {"elements": {"title": t["title"], "description": "<p>" + t["text"].format(link=link) + "</p>", "privacyLink": "",
+                                "buttons": {"elements": {"accept": t["accept"], "reject": "", "settings": t["details"], "readMore": "", "donotSell": ""}},
+                                "closeButton": t["close"]}},
+        "categoryPreview": {"elements": {"buttons": {"elements": {"save": ""}}}},
+        "preferenceCenter": {"elements": {"title": t["detail_title"], "description": "<p>" + t["detail_text"] + "</p>",
+                                          "showMore": t["show_more"], "showLess": t["show_less"],
+                                          "category": {"elements": {"alwaysEnabled": t["always_active"], "enable": "", "disable": ""}},
+                                          "buttons": {"elements": {"accept": t["accept"], "save": "", "reject": ""}}, "closeButton": t["close"]}},
+        "optoutPopup": b["contents"].get("en", {}).get("optoutPopup", {}),
+        "revisitConsent": {"elements": {"title": t["details"]}},
+        "auditTable": {"elements": {"headers": {"elements": {k: t["table"][k] for k in ("id", "duration", "description")}}, "message": t["table"]["empty"]}},
+        "videoPlaceholder": {"elements": {"title": ""}},
+    }}
+    site.call("PUT", f"cky/v1/banners/{b['id']}", b)
+    print(f"CookieYes: Banner #{b['id']} ({lang}), {len(t['list'])} Cookie(s), Kategorien {', '.join(t['categories'])}")
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--site", default="perma")
-    ap.add_argument("step", choices=["build", "install", "pages", "seo", "all"])
+    ap.add_argument("step", choices=["build", "install", "pages", "seo", "cookies", "all"])
     a = ap.parse_args()
     if a.step in ("build", "all"):
         build()
@@ -135,3 +242,5 @@ if __name__ == "__main__":
         pages(Site(a.site))
     if a.step in ("seo", "all"):
         seo(Site(a.site))
+    if a.step in ("cookies", "all"):
+        cookies(Site(a.site))
