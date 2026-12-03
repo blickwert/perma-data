@@ -12,7 +12,7 @@ namespace BW\PermaMind;
 final class Theme {
 
 	public const SLUG    = 'perma-mind';
-	public const VERSION = '0.12.3';
+	public const VERSION = '0.12.4';
 
 	private static ?Theme $instance = null;
 

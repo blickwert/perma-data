@@ -154,13 +154,13 @@ body:has(.bw-page-hero--offer.is-style-accent-green){--bw-accent:var(--bw-green)
 
 /* ========== Einleitung ========== */
 .bw-intro{max-width:820px;margin:0 auto;padding:var(--bw-space-14) var(--bw-gutter-mobile);box-sizing:border-box;text-align:center}
-/* Längerer Text (früher im Hero) kleiner, darunter „Lerne bei …“ groß */
-.bw-intro__text{margin:0 0 var(--bw-space-6);font-size:var(--bw-fs-base);line-height:var(--bw-lh-body)}
-.bw-intro__lead{margin:0;font-family:var(--bw-font-heading);font-size:var(--bw-fs-lg);line-height:var(--bw-lh-body);font-weight:var(--bw-fw-medium)}
+/* Zuerst „Lerne bei …“ groß, darunter der längere Text (früher im Hero) kleiner */
+.bw-intro__text{margin:0;font-size:var(--bw-fs-base);line-height:var(--bw-lh-body)}
+.bw-intro__lead{margin:0 0 var(--bw-space-6);font-family:var(--bw-font-heading);font-size:var(--bw-fs-lg);line-height:var(--bw-lh-body);font-weight:var(--bw-fw-medium)}
 @media (min-width:821px){
   .bw-intro{padding:var(--bw-space-22) var(--bw-gutter) var(--bw-space-20)}
-  .bw-intro__text{margin-bottom:var(--bw-space-8);font-size:var(--bw-fs-lg)}
-  .bw-intro__lead{font-size:var(--bw-fs-xl)}
+  .bw-intro__text{font-size:var(--bw-fs-lg)}
+  .bw-intro__lead{margin-bottom:var(--bw-space-8);font-size:var(--bw-fs-xl)}
 }
 
 /* ========== Abschnittskopf, Text, Eyebrow, Chip ========== */

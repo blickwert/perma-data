@@ -405,8 +405,8 @@ def p_highlights():
 
 
 def p_intro():
-    # Zuerst der längere Text aus dem Hero (kleiner), dann „Lerne bei …“ (groß, wie bisher)
-    return group(para(C.HERO["paras"][0], "bw-intro__text") + para(C.HERO["paras"][1], "bw-intro__lead"), "bw-intro", "section", label="Einleitung")
+    # Zuerst „Lerne bei …“ (groß), dann der längere Text aus dem Hero (kleiner)
+    return group(para(C.HERO["paras"][1], "bw-intro__lead") + para(C.HERO["paras"][0], "bw-intro__text"), "bw-intro", "section", label="Einleitung")
 
 
 def p_why():
