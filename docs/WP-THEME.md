@@ -94,3 +94,12 @@ Maßnahmen (Theme 0.5.0, Plugin 0.3.0):
 - Etiketten (`bw-chip`) auf Kontrast ≥ 4,5:1: Schrift `navy_dark` auf Blau und Orange, Hintergrund `purple_dark` (neuer Token, Lila 9 % dunkler) bei Lila.
 
 Offen am Server (Hoster, vor dem Livegang): Antwortzeit 0,7 s (Seiten-Cache), HTTP/2, Cache-Dauer für Bilder/CSS/JS. SEO 63 nur, weil die Dev-Seite Suchmaschinen aussperrt.
+
+## Cookie-Hinweis (CookieYes)
+
+Seit Theme 0.12.1 (03.12.2026). Die Website setzt nur technisch notwendige Cookies (geprüft auf allen Seiten), deshalb zeigt CookieYes nur einen Hinweis mit „Verstanden“ und „Details“, ohne Auswahl. CookieYes läuft ohne Konto, Skript und Einstellungen liegen auf dem eigenen Server.
+
+- Texte: `COOKIES` in `scripts/v2b_content.py`; Einstellungen, Farben (aus `tokens/tokens.v2.json`), Kategorien und Cookie-Liste: `python3 scripts/wp_deploy.py --site … cookies` (braucht BW WP Bridge ab 2.3 wegen des REST-Nonce).
+- Schrift, Rundungen, Schatten: Abschnitt „Cookie-Hinweis“ in `assets/css/components.css` (eigenes CSS ist in CookieYes nur in der Bezahlversion möglich).
+- Einziges Cookie: `cookieyes-consent` (1 Jahr). Keine Einwilligungsprotokolle, kein Symbol zum erneuten Öffnen.
+- Kommen später Statistik, eingebettete Videos o. Ä. dazu: Kategorien wieder einblenden, Ablehnen-Knopf einschalten, Texte anpassen.

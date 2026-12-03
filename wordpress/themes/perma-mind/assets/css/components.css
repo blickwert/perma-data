@@ -397,3 +397,12 @@ body:has(.bw-page-hero--offer.is-style-accent-green){--bw-accent:var(--bw-green)
 @media (min-width:821px){
   .bw-footer__inner{padding-top:var(--bw-space-12);padding-bottom:var(--bw-space-12)}
 }
+
+/* ========== Cookie-Hinweis (Plugin CookieYes) ==========
+   Farben setzt scripts/wp_deploy.py (cookies) aus den Tokens; Schrift, Rundungen und Schatten kommen hier aus dem Theme,
+   weil eigenes CSS in CookieYes nur in der Bezahlversion geht. Selektoren mit Container, damit sie die Plugin-Regeln schlagen. */
+.cky-consent-container .cky-consent-bar,.cky-modal .cky-preference-center{border-radius:var(--bw-radius-card);box-shadow:var(--bw-shadow-pop)}
+.cky-consent-container .cky-title,.cky-modal .cky-preference-title{font-family:var(--bw-font-heading);font-weight:var(--bw-fw-medium)}
+.cky-consent-container .cky-notice-des a,.cky-modal .cky-preference-content-wrapper a{color:inherit;text-decoration:underline}
+.cky-consent-container .cky-btn,.cky-modal .cky-btn{border-radius:var(--bw-radius-pill);font-weight:var(--bw-fw-medium);padding:var(--bw-space-2) var(--bw-space-5)}
+.cky-consent-container .cky-btn:focus-visible,.cky-modal .cky-btn:focus-visible{outline:var(--bw-border-width-strong) solid var(--bw-blue);outline-offset:var(--bw-border-width-strong)}
