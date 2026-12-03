@@ -119,9 +119,9 @@ body:has(.bw-page-hero--offer.is-style-accent-green){--bw-accent:var(--bw-green)
 .bw-hero__image img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0%} /* Hochformat: Himmel oben hinter dem Text, Steinmandl darunter */
 .bw-hero__image--mobile{display:none} /* im Frontend schon zusammengefasst; im Editor nur über die Listenansicht erreichbar */
 /* Kein Kasten: Text direkt auf dem Himmel, weiß mit leichtem Schatten für hellere Stellen (Handy und Computer gleich) */
-/* Verlauf in Navy-Dunkelblau über dem Bild (oben 65 %, läuft bis drei Viertel der Höhe aus), damit die weiße Schrift gut lesbar ist;
+/* Verlauf in Navy-Dunkelblau über dem Bild (dezent: oben 45 %, läuft bis zwei Drittel der Höhe aus), damit die weiße Schrift gut lesbar ist;
    Steinturm, Sonne und Wiese bleiben unverändert. Liegt über dem Bild, unter dem Text. */
-.bw-hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,color-mix(in srgb,var(--bw-navy-dark) 65%,transparent) 0%,color-mix(in srgb,var(--bw-navy-dark) 39%,transparent) 41%,transparent 75%)}
+.bw-hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,color-mix(in srgb,var(--bw-navy-dark) 45%,transparent) 0%,color-mix(in srgb,var(--bw-navy-dark) 27%,transparent) 36%,transparent 65%)}
 .bw-hero__box{position:relative;z-index:2;box-sizing:border-box;display:flex;flex-direction:column;gap:var(--bw-space-4)}
 .bw-hero__title{margin:0;font-size:var(--bw-fs-4xl);line-height:var(--bw-lh-tight)}
 .bw-hero__lead{margin:0;font-size:var(--bw-fs-lg);font-weight:var(--bw-fw-medium);line-height:var(--bw-lh-heading)}
