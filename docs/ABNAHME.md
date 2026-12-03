@@ -18,7 +18,7 @@ Stand: 23. November 2026. Dev-Installation `https://dev.blickwert.at/wp/2604-per
 
 ## Abweichungen von v2b (gewollt oder begründet)
 
-- **Hero:** Foto statt Platzhalter; mobil ohne Textkasten, Hochformat-Bild, kurzer Satz statt Absatz, Hero bis zum unteren Rand mit Profilmerkmalen als Slider (Wunsch des Auftraggebers).
+- **Hero:** Foto statt Platzhalter; ohne Textkasten (mobil von Anfang an, Computer seit 03.12.2026), kurzer Satz statt Absatz (der lange Text steht in der Einleitung), mobil Hochformat-Bild, Hero bis zum unteren Rand mit Profilmerkmalen als Slider (Wunsch des Auftraggebers).
 - **Schwebender Button:** erscheint erst nach dem Hero.
 - **Etiketten auf den Angebotskarten:** dunklere Schrift (Blau, Orange) bzw. dunkleres Lila für ausreichenden Kontrast.
 - **Akkordeon-Titel** sind keine Überschriften (core/details); **mobiles Menü** ist das Vollbild-Menü von WordPress.

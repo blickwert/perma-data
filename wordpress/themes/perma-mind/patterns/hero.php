@@ -22,8 +22,6 @@ declare(strict_types=1);
 <h1 class="wp-block-heading bw-hero__title">Ausbildung in Positiver Psychologie mit wissenschaftlicher Tiefe</h1>
 <!-- /wp:heading --><!-- wp:paragraph {"className":"bw-hero__lead"} -->
 <p class="bw-hero__lead">Verstehe, was Menschen stärkt, und lerne, dieses Wissen gezielt anzuwenden.</p>
-<!-- /wp:paragraph --><!-- wp:paragraph {"className":"bw-hero__text"} -->
-<p class="bw-hero__text">Verstehe, was Menschen stärkt, und lerne, dieses Wissen gezielt anzuwenden. In der PERMA Mind Academy verbindest du aktuelle Forschung zur Positiven Psychologie mit Übungen, Fallarbeit und eigenen Praxisprojekten. Für deine persönliche Entwicklung und für die Arbeit mit Menschen in Coaching, Bildung, Führung oder Therapie.</p>
 <!-- /wp:paragraph --><!-- wp:buttons {"className":"bw-hero__actions"} -->
 <div class="wp-block-buttons bw-hero__actions"><!-- wp:button -->
 <div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="#interessentenliste">Zur Interessentenliste</a></div>
