@@ -72,7 +72,7 @@ declare(strict_types=1);
 <details class="wp-block-details bw-accordion"><summary>Profil lesen</summary><!-- wp:paragraph {"className":"bw-text"} -->
 <p class="bw-text">Sein fachlicher Hintergrund umfasst Arbeits- und Organisationspsychologie sowie Weiterbildungen in systemischem und hypnosystemischem Coaching und Neuer Autorität.</p>
 <!-- /wp:paragraph --><!-- wp:paragraph {"className":"bw-text"} -->
-<p class="bw-text">Seit 2013 wirkt er an der Entwicklung der Positiven Psychologie in Österreich und an Ausbildungsprogrammen mit. Seine Tätigkeit in der klinisch-psychologischen Behandlung begann 2014. In seiner Praxis in Graz arbeitet er mit Erwachsenen, Kindern und Jugendlichen.</p>
+<p class="bw-text">Seit 2013 wirkt er an der Entwicklung der Positiven Psychologie in Österreich und an Ausbildungsprogrammen mit. Seine Tätigkeit in der klinisch-psychologischen Behandlung begann 2013. In seiner Praxis in Graz arbeitet er mit Erwachsenen, Kindern und Jugendlichen.</p>
 <!-- /wp:paragraph --><!-- wp:image {"className":"bw-person__figure"} -->
 <figure class="wp-block-image bw-person__figure"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/michael-wohlkoenig-mihaly-csikszentmihalyi-berlin-2014.webp' ) ); ?>" alt="Michael Wohlkönig und Mihály Csíkszentmihályi"/><figcaption class="wp-element-caption">Michael Wohlkönig und Mihály Csíkszentmihályi beim Kongress für Positive Psychologie in Berlin, Juli 2014</figcaption></figure>
 <!-- /wp:image --><!-- wp:paragraph {"className":"bw-text"} -->

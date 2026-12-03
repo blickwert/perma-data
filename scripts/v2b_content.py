@@ -321,7 +321,7 @@ ABOUT = {
          "teaser": "Klinischer Psychologe, Gesundheitspsychologe, Sportpsychologe und Mentaltrainer.",
          "profile": [
              "Sein fachlicher Hintergrund umfasst Arbeits- und Organisationspsychologie sowie Weiterbildungen in systemischem und hypnosystemischem Coaching und Neuer Autorität.",
-             "Seit 2013 wirkt er an der Entwicklung der Positiven Psychologie in Österreich und an Ausbildungsprogrammen mit. Seine Tätigkeit in der klinisch-psychologischen Behandlung begann 2014. In seiner Praxis in Graz arbeitet er mit Erwachsenen, Kindern und Jugendlichen.",
+             "Seit 2013 wirkt er an der Entwicklung der Positiven Psychologie in Österreich und an Ausbildungsprogrammen mit. Seine Tätigkeit in der klinisch-psychologischen Behandlung begann 2013. In seiner Praxis in Graz arbeitet er mit Erwachsenen, Kindern und Jugendlichen.",
          ],
          "quote": None,
          "after": [
