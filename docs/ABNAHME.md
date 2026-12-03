@@ -38,7 +38,7 @@ Details: `docs/WP-THEME.md`.
    - Impressum: Websitebetreiber Mag. Michael Wohlkönig bis zur OG-Eintragung.
    - Formular-Empfänger seit 24.11.2026 info@perma-academy.at.
    - Offen: Bildnachweis für Michis Porträt, Titelbild und Kongressfotos.
-   - AGB: Clinical Expert nennt noch 2.960 € und vier Raten zu 740 €; seit 25.11.2026 kosten alle acht Module 2.590 € (achtes Modul kostenlos). Vor der Freigabe abstimmen.
+   - AGB: Ratenregel Clinical Expert am 03.12.2026 angepasst (2.590 € statt 2.960 € für alle acht Module, vier Raten zu je 647,50 €). AGB bleiben veröffentlicht (Entscheidung Auftraggeber).
    - Löschfristen der Interessentenliste: Die Academy löscht von Hand innerhalb der vereinbarten Fristen (keine automatische Löschung).
    - ECQA-Logo: erst nach Freigabe durch die ECQA einbinden.
    - Zugänge: martin.wammerl und michael.wohlkoenig als Redakteur (Seiten, Bilder, Kontaktliste mit Export; keine Einstellungen). Angelegt ohne Benachrichtigung; das Passwort setzt Blickwert und gibt es selbst weiter.
