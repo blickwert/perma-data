@@ -387,8 +387,8 @@ OFFER_URL = {o: C.META[o]["url"] for o in ("basic", "advanced", "clinical")}
 def p_hero():
     H = C.HERO
     first_sentence = H["paras"][0].split(". ")[0] + "."
-    # Mobil nur Überschrift, ein Satz (bw-hero__lead) und Buttons; der lange Text (bw-hero__text) erst ab Tablet.
-    box = group(heading(H["h1"], 1, "bw-hero__title") + para(first_sentence, "bw-hero__lead") + para(H["paras"][0], "bw-hero__text")
+    # Überschrift, ein Satz (bw-hero__lead) und Buttons direkt auf dem Himmel; der lange Text steht in der Einleitung (p_intro).
+    box = group(heading(H["h1"], 1, "bw-hero__title") + para(first_sentence, "bw-hero__lead")
                 + buttons(button(H["button_secondary"], "#interessentenliste"), button(H["button_primary"], "#ausbildungen", "secondary"), cls="bw-hero__actions"),
                 "bw-hero__box bw-hero__box--wide")
     # Hintergrundbilder als normale Bild-Blöcke (im Editor austauschbar, dekorativ). Das Theme fasst beide beim Ausgeben
@@ -405,7 +405,8 @@ def p_highlights():
 
 
 def p_intro():
-    return group(para(C.HERO["paras"][1], "bw-intro__lead"), "bw-intro", "section", label="Einleitung")
+    # Zuerst der längere Text aus dem Hero (kleiner), dann „Lerne bei …“ (groß, wie bisher)
+    return group(para(C.HERO["paras"][0], "bw-intro__text") + para(C.HERO["paras"][1], "bw-intro__lead"), "bw-intro", "section", label="Einleitung")
 
 
 def p_why():

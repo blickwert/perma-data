@@ -68,7 +68,7 @@ Im Editor sind freie Farben, Verläufe, Schriftgrößen, Abstände und Rahmen ab
 
 Seit Theme 0.3.0 hat der Hero zwei Hintergrundbilder (vom Auftraggeber geliefert): Querformat `assets/images/steinmandl-sonnenaufgang-alpen.webp` (2000 × 750 px) ab 821 px, Hochformat `assets/images/steinmandl-sonnenaufgang-alpen-mobil.webp` (1024 × 1536 px) darunter. Beide sind normale Bild-Blöcke (`bw-hero__image--desktop`, `bw-hero__image--mobile`) und im Editor austauschbar; das mobile Bild ist im Editor ausgeblendet und über die Listenansicht erreichbar. Beim Ausgeben fasst `src/HeroImage.php` beide zu einem `<picture>` zusammen, damit jedes Gerät nur sein Bild lädt. Dekorativ, daher ohne Alt-Text.
 
-**Mobil (Variante B, vom Auftraggeber gewählt):** kein Textkasten; Überschrift, ein Satz (`bw-hero__lead`, erster Satz des Hero-Texts) und beide Buttons direkt auf dem Himmel, der zweite Button weiß gefüllt. Der lange Text (`bw-hero__text`) ist mobil ausgeblendet, steht aber im HTML. **Desktop:** unverändert mit blauem Textkasten.
+**Ohne Textkasten (mobil seit 0.11, Desktop seit 0.12.0, Wunsch des Auftraggebers vom 03.12.2026):** Überschrift, ein Satz (`bw-hero__lead`, erster Satz des Hero-Texts) und beide Buttons in Weiß mit leichtem Schatten direkt auf dem Himmel, der zweite Button weiß gefüllt. Am Computer zentriert im oberen Teil des Bildes, damit Steinturm und Sonne frei bleiben. Der lange Text steht nicht mehr im Hero, sondern in der Einleitung (`bw-intro__text`, kleinere Schrift) vor „Lerne bei …“ (`bw-intro__lead`, groß).
 
 **Schwebender Button** „Zur Interessentenliste“ (nur mobil): erscheint erst, wenn der Hero bzw. Angebotskopf aus dem Bild gescrollt ist (`assets/js/front.js`, ohne JavaScript immer sichtbar).
 
