@@ -148,15 +148,6 @@ def build_theme_json():
                 },
             },
         },
-        "templateParts": [
-            {"name": "header", "title": "Header", "area": "header"},
-            {"name": "header-akzent", "title": "Header Akzent (Angebotsseiten)", "area": "header"},
-            {"name": "footer", "title": "Footer", "area": "footer"},
-        ],
-        "customTemplates": [
-            {"name": "page-angebot", "title": "Angebotsseite (Header im Akzent-Verlauf)", "postTypes": ["page"]},
-            {"name": "page-rechtliches", "title": "Rechtstext (Seitenkopf mit Titel)", "postTypes": ["page"]},
-        ],
     }
     (THEME / "theme.json").write_text(json.dumps(data, ensure_ascii=False, indent="\t") + "\n", "utf-8")
 

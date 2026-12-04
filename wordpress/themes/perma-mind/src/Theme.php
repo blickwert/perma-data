@@ -1,6 +1,6 @@
 <?php
 /**
- * Theme setup: assets, block styles, pattern categories, custom blocks.
+ * Theme setup (classic theme with theme.json): supports, assets, block styles, menus, Customizer, custom blocks.
  *
  * @package PermaMind
  */
@@ -12,7 +12,7 @@ namespace BW\PermaMind;
 final class Theme {
 
 	public const SLUG    = 'perma-mind';
-	public const VERSION = '0.14.0';
+	public const VERSION = '0.15.0';
 
 	private static ?Theme $instance = null;
 
@@ -27,9 +27,17 @@ final class Theme {
 		( new Blocks() )->boot();
 		( new HeroImage() )->boot();
 		( new ThemeImages() )->boot();
+		( new Menus() )->boot();
+		( new Customizer() )->boot();
+		// Classic themes load the whole block library CSS by default; only load the CSS of blocks on the page.
+		add_filter( 'should_load_separate_core_block_assets', '__return_true' );
 	}
 
 	public function setup(): void {
+		add_theme_support( 'title-tag' );
+		add_theme_support( 'html5', [ 'search-form', 'gallery', 'caption', 'style', 'script', 'navigation-widgets' ] );
+		add_theme_support( 'responsive-embeds' );
+		add_theme_support( 'custom-logo', [ 'height' => 382, 'width' => 1200, 'flex-height' => true, 'flex-width' => true, 'unlink-homepage-logo' => false ] );
 		add_theme_support( 'wp-block-styles' );
 		add_theme_support( 'editor-styles' );
 		remove_theme_support( 'core-block-patterns' );

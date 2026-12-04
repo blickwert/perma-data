@@ -23,7 +23,7 @@ Stand: 23. November 2026. Dev-Installation `https://dev.blickwert.at/wp/2604-per
 - **Hero:** Foto statt Platzhalter; ohne Textkasten (mobil von Anfang an, Computer seit 03.12.2026), kurzer Satz statt Absatz (der lange Text steht in der Einleitung), mobil Hochformat-Bild, Hero bis zum unteren Rand mit Profilmerkmalen als Slider (Wunsch des Auftraggebers).
 - **Schwebender Button:** erscheint erst nach dem Hero.
 - **Etiketten auf den Angebotskarten:** dunklere Schrift (Blau, Orange) bzw. dunkleres Lila für ausreichenden Kontrast.
-- **Akkordeon-Titel** sind keine Überschriften (core/details); **mobiles Menü** ist das Vollbild-Menü von WordPress.
+- **Akkordeon-Titel** sind keine Überschriften (core/details); **mobiles Menü** öffnet sich als Fläche unter der Kopfzeile (seit Theme 0.15.0, klassisches WordPress-Menü).
 - **Rechtstexte:** ohne Brotkrumen; die Einleitung der Datenschutzerklärung steht über dem Text statt im Seitenkopf.
 - **Newsletter-Knopf** ist ausgegraut, bis die Einwilligung angehakt ist (Verhalten von Contact Form 7).
 
@@ -64,3 +64,4 @@ Website läuft unter `https://www.perma-academy.at` (easyname, Server in Wien). 
 - **Turnstile:** Schlüssel am 04.12.2026 eingetragen. Formulare ohne gültige Turnstile-Prüfung werden abgewiesen (Test aus der Cloud-Umgebung: „spam“, weil Cloudflare von dort nicht erreichbar ist). Der Versand mit Turnstile wird im normalen Browser geprüft.
 - **Website-Logo und Website-Icon, Fotos** (04.12.2026): in der Mediathek, die Kopfzeile zeigt das Website-Logo, das Icon ist die Bildmarke (fünf Bögen). Der Kunde kann Bilder selbst tauschen (siehe `WP-THEME.md`, „Bilder und Logos“). Icons bleiben im Theme.
 - **Offen sonst:** Datei `uploads/uichemy/chat/index.php` (Überbleibsel der Dev-Seite) per FTP löschen, Bridge-Freigaben „Theme-Dateien schreiben“ und „Plugins installieren“ nach der Arbeit ausschalten, Impressum-Angaben.
+- **Klassisches Theme** (04.12.2026, Theme 0.15.0): Kopf- und Fußbereich im PHP-Code, Navigation über Design › Menüs, Kontaktdaten im Customizer; vorab in Playground getestet, live bei 1440 und 390 px geprüft (alle 9 Seiten, Seitenlängen unverändert). Details in `AENDERUNGEN.md`.
