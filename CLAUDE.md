@@ -4,11 +4,11 @@ Sprache mit dem Auftraggeber: Deutsch. Auftraggeber: David (Blickwert, Graz).
 
 ## Stand
 
-Die Website ist live: `https://www.perma-academy.at` (WordPress 7.x, easyname, Server in Wien). Block-Theme `perma-mind` und Formular-Plugin `bw-perma-forms` (Contact Form 7, Turnstile, Brevo) stammen aus diesem Repo. Elementor wird nicht verwendet.
+Die Website ist live: `https://www.perma-academy.at` (WordPress 7.x, easyname, Server in Wien). Klassisches Theme `perma-mind` (PHP-Vorlagen, WordPress-Menüs, theme.json) und Formular-Plugin `bw-perma-forms` (Contact Form 7, Turnstile, Brevo) stammen aus diesem Repo. Elementor wird nicht verwendet.
 
 ## Wo was liegt (seit 04.12.2026)
 
-- **Inhalte nur live in WordPress:** Seiten, Texte, Bilder (Mediathek), Navigation, Kopf- und Fußzeile (Vorlagenteile in der Datenbank), SEO-Titel (Yoast), Cookie-Hinweis (CookieYes), Formulartexte (Contact Form 7). Änderungen, die David vorschlägt, werden **direkt auf der Live-Seite über die BW WP Bridge** gemacht – nicht im Repo.
+- **Inhalte nur live in WordPress:** Seiten, Texte, Bilder (Mediathek), Menüs (Design › Menüs: Hauptmenü, Fußmenü, Social Media), Kontaktdaten und helles Logo im Fußbereich (Customizer, Optionen `bw_perma_contact_*`, `bw_perma_logo_light`), SEO-Titel (Yoast), Cookie-Hinweis (CookieYes), Formulartexte (Contact Form 7). Änderungen, die David vorschlägt, werden **direkt auf der Live-Seite über die BW WP Bridge** gemacht – nicht im Repo.
 - **Jede Inhaltsänderung in [`docs/AENDERUNGEN.md`](docs/AENDERUNGEN.md) eintragen** (neueste oben, mit Anlass, Bereich, Vorher/Nachher wörtlich, technischem Weg). Die Doku-Änderung per Branch/Commit/PR ins Repo.
 - **Im Repo nur:** Theme `wordpress/themes/perma-mind/` (Gestaltung), Plugin `wordpress/plugins/bw-perma-forms/`, Designsystem `tokens/tokens.v2.json`, Skripte zum Bauen/Installieren, Dokumentation in `docs/`.
 - Letzter Repo-Stand mit Inhalten (Texte, Vorschau v2b, Seiten-Markup): Commit `f68337c` (`git show f68337c:<pfad>`).

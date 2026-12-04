@@ -1,6 +1,6 @@
-# Theme `perma-mind` (Block-Theme)
+# Theme `perma-mind` (klassisches Theme mit theme.json)
 
-Das Theme enthält nur die **Gestaltung** der Website: Farben, Schriften, Größen, Blockstile, Komponenten-CSS, Vorlagen und ein Grundgerüst für Kopf- und Fußzeile. **Alle Inhalte** (Seiten, Texte, Bilder, Navigation, Kopf- und Fußzeile, SEO, Cookie-Hinweis) liegen nur in WordPress und werden live über die BW WP Bridge geändert; jede Änderung wird in [`AENDERUNGEN.md`](AENDERUNGEN.md) protokolliert. Der letzte Stand mit Inhalten im Repo ist Commit `f68337c` (04.12.2026), nachschlagbar mit `git show f68337c:<pfad>`.
+Das Theme enthält nur die **Gestaltung** der Website: Farben, Schriften, Größen, Blockstile, Komponenten-CSS, PHP-Vorlagen mit Kopf- und Fußbereich. **Alle Inhalte** (Seiten, Texte, Bilder, Menüs, Kontaktdaten, SEO, Cookie-Hinweis) liegen nur in WordPress und werden live über die BW WP Bridge geändert; jede Änderung wird in [`AENDERUNGEN.md`](AENDERUNGEN.md) protokolliert. Der letzte Stand mit Inhalten im Repo ist Commit `f68337c` (04.12.2026), nachschlagbar mit `git show f68337c:<pfad>`.
 
 ## Erzeugen und übertragen
 
@@ -14,12 +14,17 @@ python3 scripts/wp_deploy.py --site permamindacademy all        # Theme- und Plu
 | `theme.json` (Palette, Verläufe, Schriften, Größen, Abstände, Schatten, Elemente) | `tokens/tokens.v2.json` |
 | `assets/css/tokens.css` (`--bw-*` zeigt auf die theme.json-Presets) | `tokens/tokens.v2.json` |
 
-Von Hand gepflegt: `style.css`, `functions.php`, `src/`, `templates/`, `parts/`, `patterns/not-found.php`, `blocks/icon/`, `assets/css/components.css`, `assets/fonts/`, `assets/icons/`, `assets/images/` (nur Logos als SVG). Jede Theme-Änderung erhöht die Version in `style.css` und `src/Theme.php`.
+Von Hand gepflegt: `style.css`, `functions.php`, `src/`, die PHP-Vorlagen (`header.php`, `footer.php`, `page*.php`, `front-page.php`, `index.php`, `404.php`, `template-parts/`), `patterns/not-found.php`, `blocks/icon/`, `assets/css/components.css`, `assets/fonts/`, `assets/icons/`, `assets/images/` (nur Logos als SVG). Jede Theme-Änderung erhöht die Version in `style.css` und `src/Theme.php`.
 
 ## Aufbau
 
-- **Vorlagen:** `front-page`, `page`, `page-angebot` (Kopfzeile im Akzent-Verlauf), `page-rechtliches` (heller Hintergrund, „Rechtliches“ und Titel links, Fließtext darunter; Inhaltsverzeichnis ab 1001 px als stehende Spalte rechts mit Markierung des aktuellen Abschnitts, `assets/js/front.js`), `index`, `404`.
-- **Vorlagenteile `header`, `header-akzent`, `footer`:** Im Theme steht nur ein Grundgerüst (Website-Logo, Navigation bzw. Website-Titel). Die tatsächlichen Fassungen mit Navigation, Kontaktdaten, Social Media und Rechtslinks liegen seit 04.12.2026 in der Datenbank (Design › Editor › Vorlagenteile) und haben Vorrang. **Nicht „Anpassungen zurücksetzen“**, sonst erscheint das Grundgerüst.
+Seit Version 0.15.0 (04.12.2026) ist `perma-mind` ein **klassisches Theme**: Kopf- und Fußbereich stehen im PHP-Code, die Navigation läuft über die WordPress-Menüs. `theme.json` bleibt (Farben, Schriften, Abstände, Editor-Einstellungen); den Website-Editor gibt es nicht mehr.
+
+- **Vorlagen (PHP):** `front-page.php` und `page.php` (Seiteninhalt über die volle Breite, `template-parts/content-page.php`), `page-angebot.php` („Angebotsseite“: Kopfzeile im Akzent-Verlauf mit hellem Logo), `page-rechtliches.php` („Rechtstext“: heller Hintergrund, „Rechtliches“ und Titel links, Fließtext darunter; Inhaltsverzeichnis ab 1001 px als stehende Spalte rechts mit Markierung des aktuellen Abschnitts), `index.php`, `404.php`. Die Vorlage wählt man beim Bearbeiten der Seite unter „Template“.
+- **Kopfbereich:** `header.php` (Sprunglink „Zum Inhalt springen“, `<header class="bw-header">`) und `template-parts/header-bar.php`: Website-Logo, Hauptmenü, Button, Menüknopf. Auf Handy und Tablet (bis 1000 px) öffnet der Menüknopf das Menü als Fläche unter der Kopfzeile; Escape oder ein Klick auf einen Eintrag schließt es (`assets/js/front.js`). Am Computer öffnen sich Untermenüs beim Darüberfahren oder über den Pfeil-Button (Tastatur).
+- **Fußbereich:** `footer.php` und `template-parts/footer-columns.php`: helles Logo, Kontakt, Social Media, Fußmenü. Leere Angaben und Menüs ohne Position werden ausgelassen.
+- **Menüs (Design › Menüs):** Positionen „Hauptmenü (Kopfbereich)“, „Fußmenü (Rechtliches)“, „Social Media (Fußbereich)“ (`src/Menus.php`). Menüpunkte mit der CSS-Klasse `bw-nav__cta` (in den „Ansicht-Optionen“ einblenden) erscheinen als Button in der Kopfzeile und am Ende des Handy-Menüs. Im Social-Media-Menü wählt das Theme das Symbol nach der Adresse (Instagram, Facebook, LinkedIn, YouTube, TikTok, X, Xing, Threads); der Name bleibt für Screenreader.
+- **Kontaktdaten und helles Logo (Design › Customizer):** Abschnitt „PERMA: Kontaktdaten“ (Adresse, Telefon, E-Mail; gespeichert als Optionen `bw_perma_contact_address`, `_phone`, `_mail`, auch über `wp/v2/settings` änderbar). Unter „Website-Informationen“ „Helles Logo“ (`bw_perma_logo_light`, Mediathek-ID); leer = `assets/images/logo-white.svg` aus dem Theme (`src/Customizer.php`).
 - **Pattern:** nur `not-found` (Inhalt der Fehlerseite 404).
 - **Eigener Block `bw/icon`:** Symbol aus `assets/icons/`, serverseitig gerendert, Farbe aus der Akzentfarbe. Die Icons bleiben im Theme.
 - **Formulare:** Block `bw/perma-form` aus dem Plugin `bw-perma-forms` (siehe `WP-PLUGIN.md`); ohne Plugin bleibt die Stelle leer.
@@ -45,7 +50,7 @@ Die Inhalte nutzen die `bw-`-Klassen aus `components.css` (z. B. `bw-hero`, `bw-
 | Akkordeon-Titel | `h3` im `summary` | Text im `summary` (core/details) | core/details erlaubt keine Überschrift im Titel |
 | Profilmerkmale, Kontaktliste, Eckdaten | `ul`/`dl` | Gruppen mit Absätzen | Symbol pro Eintrag; `dl` gibt es als Block nicht |
 | Schritte | `h3` je Schritt | Listenpunkte, Nummer per CSS | als Liste bearbeitbar |
-| Mobile Navigation | Aufklappfeld unter dem Header | Vollbild-Menü von core/navigation (bis 1000 px) | Core-Block, per Tastatur bedienbar |
+| Mobile Navigation | Aufklappfeld unter dem Header | Menüfläche unter der Kopfzeile bis zum unteren Rand (bis 1000 px), klassisches WordPress-Menü | Kopfzeile bleibt sichtbar, per Tastatur bedienbar |
 | Rechtstexte | Brotkrumen, Seitenkopf mit Verlauf | ohne; gestaltet wie „Über uns“ der Startseite (seit 0.6.1) | Wunsch des Auftraggebers |
 | Komponenten-CSS | eine Datei | eine Datei (`components.css`) statt CSS pro Block | einfacher zu pflegen |
 | Breakpoints | 561/821/1001 px | gleich (Media Queries) | Übereinstimmung mit v2b |
@@ -62,8 +67,8 @@ Die Inhalte nutzen die `bw-`-Klassen aus `components.css` (z. B. `bw-hero`, `bw-
 ## Bilder und Logos
 
 - **Fotos** liegen in der Mediathek (seit 04.12.2026) und werden im Editor über „Ersetzen“ getauscht. WordPress erzeugt Bildgrößen und `srcset`.
-- **Website-Logo** (Kopfzeile, Block `core/site-logo`) und **Website-Icon** (Favicon) kommen aus Einstellungen › Allgemein bzw. dem Website-Editor (Mediathek: `perma-mind-logo.png`, `perma-mind-icon.png` mit der Bildmarke).
-- **Weißes Logo** (Kopfzeile der Angebotsseiten, Fußzeile) bleibt als `assets/images/logo-white.svg` im Theme; im Website-Editor über „Ersetzen“ änderbar. `src/ThemeImages.php` ergänzt bei Theme-Bildern `width`/`height` und lädt das Footer-Logo nach.
+- **Website-Logo** (Kopfzeile) und **Website-Icon** (Favicon) kommen aus Design › Customizer › Website-Informationen (Mediathek: `perma-mind-logo.png`, `perma-mind-icon.png` mit der Bildmarke).
+- **Helles Logo** (Kopfzeile der Angebotsseiten, Fußbereich): Customizer › Website-Informationen › „Helles Logo“; ohne Auswahl `assets/images/logo-white.svg` aus dem Theme (mit `width`/`height`, im Fußbereich nachgeladen).
 
 ## Cookie-Hinweis (CookieYes)
 

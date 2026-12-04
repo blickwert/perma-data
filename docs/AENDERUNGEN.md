@@ -17,6 +17,18 @@ Hinweis: Der Hoster-Cache (easyname) zeigt Änderungen erst nach dem Leeren im K
 
 ---
 
+## 04.12.2026 – Kopf- und Fußbereich auf klassisches Theme umgestellt
+
+- **Anlass:** David, Chat 04.12.2026: klassisches Theme mit Kopf- und Fußbereich im Template, Navigation über WordPress-Menüs; Kontaktdaten im Customizer, Button als Menüpunkt.
+- **Bereich:** Kopfzeile, Kopfzeile Angebotsseiten, Fußzeile, Menüs, Seitenvorlagen.
+- **Vorher:** Theme 0.14.0 (Block-Theme). Kopf- und Fußzeile als Vorlagenteile in der Datenbank (IDs 83, 84, 85), Navigation als Block (Navigation #7). Seitenvorlagen `page-angebot` (#10, #11, #12) und `page-rechtliches` (#13, #14, #41).
+- **Nachher:** Theme 0.15.0 (klassisch). Gleiche Texte und Links, sichtbar gleich (Seitenlängen bei 1440 und 390 px unverändert); das Handy-Menü öffnet sich jetzt unter der Kopfzeile statt als Vollbild.
+  - Menüs: „Hauptmenü“ (#6, Position Hauptmenü): Ausbildungen (`/#ausbildungen`) mit Positive Psychology Basic, Positive Psychology Advanced, PERMA Clinical Expert; Über uns; Zertifizierung; Fragen; Kontakt; „Zur Interessentenliste“ (`#interessentenliste`, Klasse `bw-nav__cta`, wird zum Button). „Social Media“ (#7): Instagram, Facebook, LinkedIn. „Fußmenü“ (#8): Kontakt, Newsletter, Impressum, Datenschutz, AGB.
+  - Customizer › PERMA: Kontaktdaten: „Plüddemanngasse 104, 8042 Graz, Österreich“, „+43 676 511 2763“, „info@perma-academy.at“.
+  - Seitenvorlagen: `page-angebot.php` (#10, #11, #12), `page-rechtliches.php` (#13, #14, #41).
+  - Vorlagenteile 83, 84, 85 gelöscht (nicht mehr verwendet). Der alte Navigationsblock #7 (Beitragstyp `wp_navigation`) bleibt ungenutzt liegen.
+- **Technisch:** vorab in WordPress Playground mit einer Kopie der Live-Seiten getestet. `wp_deploy.py --site permamindacademy all`; Menüs über `wp/v2/menus` und `wp/v2/menu-items`, Positionen über `wp/v2/menus/<id>` (`locations`), Kontaktdaten über `wp/v2/settings`, Vorlagen über `wp/v2/pages/<id>` (`template`), Vorlagenteile über `DELETE wp/v2/template-parts/perma-mind//header` (bzw. `header-akzent`, `footer`). Hoster-Cache leeren.
+
 ## 04.12.2026 – Inhalte aus dem Repo gelöst
 
 - **Anlass:** David, Chat 04.12.2026: Inhalte künftig nur noch live über die Bridge ändern, im Repo nur Theme und Plugin.

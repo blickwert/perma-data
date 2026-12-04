@@ -2,6 +2,76 @@
 ( function () {
 	var reduceMotion = window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches;
 
+	/* Main menu: menu button (phone and tablet, up to 1000 px) and submenu buttons. */
+	var header = document.querySelector( '.bw-header' );
+	var toggle = header && header.querySelector( '.bw-nav__toggle' );
+	var desktop = window.matchMedia( '(min-width: 1001px)' );
+	var setMenu = function ( open, returnFocus ) {
+		if ( ! toggle ) {
+			return;
+		}
+		header.classList.toggle( 'is-open', open );
+		document.documentElement.classList.toggle( 'bw-nav-open', open );
+		toggle.setAttribute( 'aria-expanded', open ? 'true' : 'false' );
+		var label = toggle.getAttribute( open ? 'data-label-close' : 'data-label-open' );
+		toggle.setAttribute( 'aria-label', label );
+		var text = toggle.querySelector( '.screen-reader-text' );
+		if ( text ) {
+			text.textContent = label;
+		}
+		if ( ! open && returnFocus ) {
+			toggle.focus();
+		}
+	};
+	var closeSubmenus = function ( except ) {
+		document.querySelectorAll( '.bw-nav .menu-item-has-children.is-open' ).forEach( function ( item ) {
+			if ( item !== except ) {
+				item.classList.remove( 'is-open' );
+				item.querySelector( '.bw-nav__sub-toggle' ).setAttribute( 'aria-expanded', 'false' );
+			}
+		} );
+	};
+	if ( toggle ) {
+		toggle.addEventListener( 'click', function () {
+			setMenu( ! header.classList.contains( 'is-open' ), false );
+		} );
+		header.querySelectorAll( '.bw-nav a' ).forEach( function ( a ) {
+			a.addEventListener( 'click', function () {
+				setMenu( false, false );
+				closeSubmenus( null );
+			} );
+		} );
+		desktop.addEventListener( 'change', function () {
+			setMenu( false, false );
+		} );
+	}
+	document.querySelectorAll( '.bw-nav__sub-toggle' ).forEach( function ( button ) {
+		button.addEventListener( 'click', function () {
+			var item = button.parentElement;
+			var open = ! item.classList.contains( 'is-open' );
+			closeSubmenus( item );
+			item.classList.toggle( 'is-open', open );
+			button.setAttribute( 'aria-expanded', open ? 'true' : 'false' );
+		} );
+	} );
+	document.addEventListener( 'keydown', function ( event ) {
+		if ( 'Escape' !== event.key ) {
+			return;
+		}
+		var openItem = document.querySelector( '.bw-nav .menu-item-has-children.is-open' );
+		if ( openItem ) {
+			closeSubmenus( null );
+			openItem.querySelector( '.bw-nav__sub-toggle' ).focus();
+		} else if ( header && header.classList.contains( 'is-open' ) ) {
+			setMenu( false, true );
+		}
+	} );
+	document.addEventListener( 'click', function ( event ) {
+		if ( ! event.target.closest( '.bw-nav .menu-item-has-children' ) ) {
+			closeSubmenus( null );
+		}
+	} );
+
 	/* Floating "Zur Interessentenliste" button: hidden while the hero (which has its own main button)
 	   or the footer (whose links it would cover) is visible. */
 	var fab = document.querySelector( '.bw-fab' );

@@ -6,7 +6,7 @@ Dieses Repo enthält nur den Code und die Dokumentation:
 
 | Pfad | Inhalt |
 |---|---|
-| `wordpress/themes/perma-mind/` | Block-Theme (Gestaltung), Aufbau: `docs/WP-THEME.md` |
+| `wordpress/themes/perma-mind/` | Klassisches Theme (Gestaltung, Kopf- und Fußbereich in PHP, WordPress-Menüs), Aufbau: `docs/WP-THEME.md` |
 | `wordpress/plugins/bw-perma-forms/` | Formular-Plugin mit Kontakt-Datenbank, Aufbau: `docs/WP-PLUGIN.md` |
 | `tokens/tokens.v2.json` | Designsystem (Farben, Schriften, Größen, Abstände, Radien, Schatten) |
 | `scripts/build_theme.py` | Tokens → `theme.json`, `assets/css/tokens.css` |
@@ -14,7 +14,7 @@ Dieses Repo enthält nur den Code und die Dokumentation:
 | `docs/` | Dokumentation, Abnahme, **Änderungsprotokoll der Live-Inhalte** (`AENDERUNGEN.md`) |
 | `.claude/skills/` | CSS-Regeln (`html-css-richtlinien`); Theme- und Plugin-Skills liegen in `blickwert/bw-wp-bridge` |
 
-Die **Inhalte** der Website (Seiten, Texte, Bilder, Navigation, Kopf- und Fußzeile) werden seit 04.12.2026 nur in WordPress gepflegt und nicht mehr im Repo. Der letzte Stand mit Inhalten und den statischen Vorschauen (v1, v2, v2b) ist Commit `f68337c`.
+Die **Inhalte** der Website (Seiten, Texte, Bilder, Menüs, Kontaktdaten) werden seit 04.12.2026 nur in WordPress gepflegt und nicht mehr im Repo. Der letzte Stand mit Inhalten und den statischen Vorschauen (v1, v2, v2b) ist Commit `f68337c`.
 
 ```bash
 python3 scripts/build_theme.py
