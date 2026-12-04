@@ -30,7 +30,7 @@ Die Website ist live: `https://www.perma-academy.at` (WordPress 7.x, easyname, S
 ## Regeln
 
 - Skills immer anwenden:
-  - `wp-theme-architecture` und `wp-plugin-architecture` liegen im Repo **`blickwert/bw-wp-bridge`** (`.claude/skills/`).
+  - `wp-theme-architecture`, `wp-plugin-architecture` und `wp-live-content` (Code im Repo, Inhalte live, Ablauf über die Bridge, Änderungsprotokoll) liegen im Repo **`blickwert/bw-wp-bridge`** (`.claude/skills/`).
   - `html-css-richtlinien` liegt hier in `.claude/skills/` (projektspezifische CSS-Regeln).
 - Keine Website-Inhalte ins Bridge-Repo und keine mehr in dieses Repo (außer dem Protokoll in `docs/AENDERUNGEN.md`).
 - Präfix `bw-` (CSS), `bw_` (PHP-Hooks), PHP 8.3, WordPress 7.x.

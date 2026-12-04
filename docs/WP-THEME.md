@@ -77,3 +77,7 @@ Texte und Einstellungen von CookieYes werden live gepflegt (CookieYes › Cookie
 ## Ladezeit
 
 Lighthouse 04.12.2026 (Live, mit Hoster-Cache): Startseite mobil Leistung 97–98, sonst überall 100. Maßnahmen: Hero-Bild priorisiert mit passenden Größen, `tokens.css` direkt in der Seite, Brevo-Skripte im Frontend entfernt (Plugin), Kontraste der Etiketten ≥ 4,5:1.
+
+Seit 0.15.1 (klassisches Theme, `src/ThemeImages.php`): Fotos im Seiteninhalt laden verzögert (`loading="lazy"`); nur das Titelbild (`fetchpriority="high"`) bzw. ohne Titelbild das erste Bild lädt sofort. Bilder mit `fetchpriority="low"` laden ebenfalls verzögert. Das Logo in der Kopfzeile hat normale Priorität und eine passende `sizes`-Angabe. Inhaltsverzeichnis der Rechtstexte: Einträge auf dem Handy mit mindestens 24 px Klickhöhe.
+
+Lighthouse 04.12.2026 nach Umstellung (Live, am Hoster-Cache vorbei, 8 Seiten, Handy und Computer): SEO, Barrierefreiheit, Best Practices überall 100; Leistung 90–100 (Startseite Handy 93, Computer 99). Größter Posten ist Cloudflare Turnstile auf Seiten mit Formular (Startseite, Angebotsseiten); ohne Turnstile Startseite Handy 95–97, Computer 99, Datenmenge der Startseite etwa 330–380 KB statt über 1 MB vor 0.15.1.

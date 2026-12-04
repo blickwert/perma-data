@@ -376,6 +376,8 @@ html.bw-nav-open{overflow:hidden}
 .bw-toc a{color:inherit}
 .bw-prose .bw-toc__title{margin:0;font-family:var(--bw-font-heading);font-weight:var(--bw-fw-medium)}
 .bw-toc__list{margin:var(--bw-space-2) 0 0;padding-left:var(--bw-space-5);columns:1;column-gap:var(--bw-space-8)}
+.bw-prose .bw-toc__list li{margin:0}
+.bw-toc__list a{display:inline-block;padding:var(--bw-space-1) 0} /* Klickfläche mindestens 24 px hoch, Abstand zwischen den Einträgen */
 @media (min-width:561px) and (max-width:1000px){
   .bw-toc__list{columns:2}
 }
