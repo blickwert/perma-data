@@ -33,9 +33,8 @@ Details: `docs/WP-THEME.md`.
 2. **Turnstile-Schlüssel** in Contact Form 7 › Integration (Auftraggeber).
 3. **Empfänger** der Formular-Mails auf `info@perma-academy.at` umstellen (PERMA Kontakte › Einstellungen).
 4. **Rechtstexte:** Entwürfe sind vorgeschrieben (`content/rechtstexte/impressum.html`, `datenschutz.html`, abgestimmt auf die Technik der Website: Kontaktdatenbank, Brevo, Turnstile, lokale Schriften, keine Tracking-Cookies). Offen: gelb markierte Angaben (Rechtsform, Firmenbuch, UID, Gewerbe, Speicherfristen, Brevo-Öffnungsstatistik, Bildnachweis) ergänzen und rechtlich prüfen lassen.
-   - **AGB** (`content/rechtstexte/agb.html`, Seite `/agb/`): Arbeitsfassung vom 22.11.2026 (ohne internen Vermerk). Laut Academy erst nach ausdrücklicher Freigabe und OG-Eintragung veröffentlichen: **vor dem Livegang Seite auf Entwurf stellen und Footer-Link entfernen**, falls bis dahin keine Freigabe vorliegt.
+   - **AGB** (`content/rechtstexte/agb.html`, Seite `/agb/`): Arbeitsfassung vom 22.11.2026 (ohne internen Vermerk). Ursprünglich sollten sie erst nach Freigabe und OG-Eintragung erscheinen; der Auftraggeber hat am 03.12.2026 entschieden, sie veröffentlicht zu lassen.
    - Datenschutz: Hosting bei easyname GmbH, Serverstandort Wien (eingetragen 03.12.2026).
-   - AGB bleiben laut Auftraggeber (03.12.2026) veröffentlicht.
    - Datenschutz: gemeinsame Verantwortung (Art. 26 DSGVO) eingetragen, gilt nach beiderseitiger Bestätigung der Vereinbarung.
    - Impressum: Websitebetreiber Mag. Michael Wohlkönig bis zur OG-Eintragung.
    - Formular-Empfänger seit 24.11.2026 info@perma-academy.at.
@@ -49,3 +48,15 @@ Details: `docs/WP-THEME.md`.
 5. **Offene Inhalte:** Trainerfotos, ECQA-Logo, Termine, Orte, Fristen, Zertifizierungsgebühren.
 6. **Live-Seite:** Suchmaschinen zulassen (Einstellungen › Lesen), Brevo-Webhook auf die Live-Adresse („Brevo einrichten“ erneut ausführen), `WP_DEBUG` aus.
 7. **Cookie-Hinweis:** CookieYes eingerichtet (03.12.2026, siehe `WP-THEME.md`); Datenschutzerklärung beschreibt das Cookie `cookieyes-consent`.
+
+## Livegang (03./04.12.2026)
+
+Website läuft unter `https://www.perma-academy.at` (easyname, Server in Wien). BW WP Bridge als `--site permamindacademy` (Variablen `WP_PERMAMINDACADEMY_*`).
+
+- **Geprüft:** Bridge-Zugriff, alle Adressen auf der Live-Domain, Suchmaschinen zugelassen, `WP_DEBUG` aus, Permalinks `/%postname%/`, SSL für `www` und ohne `www` (gültig bis 02.01.2027), HSTS, HTTP/2, Zeitzone Wien.
+- **Formulare:** Interessentenliste, Kontakt und Newsletter am 03.12.2026 live getestet: Versand an info@perma-academy.at, Eintrag in „PERMA Kontakte“, Double-Opt-in-Mail. Testeintrag gelöscht. Brevo-Webhook zeigt auf die Live-Adresse (IP des Servers in Brevo freigegeben).
+- **E-Mail-Adressen** (bei easyname, als Weiterleitungen eingerichtet am 04.12.2026): `info@perma-academy.at`, `martin@perma-academy.at`, `michael@perma-academy.at`. Ziele der Weiterleitungen stehen im easyname-Kundenbereich.
+- **Lighthouse** (04.12.2026, nach Leeren des Hoster-Caches): Startseite mobil Leistung 97–98, alle anderen Werte 100; AGB mobil und beide Seiten am Computer überall 100. LCP mobil 2,2–2,4 s, Serverantwort aus dem Cache etwa 0,25 s.
+- **Hoster-Cache:** easyname hält Seiten teils mehrere Stunden; nach Änderungen im Kundenbereich leeren (über die Bridge nicht möglich). Zum Prüfen ohne Cache `?x=1` an die Adresse hängen.
+- **Offen beim Hoster:** Adresse ohne `www` leitet vorläufig (302) über `http://www…` weiter statt dauerhaft (301) direkt auf `https://www.perma-academy.at`; Schriften ohne Cache-Dauer, Bilder nur ein Tag.
+- **Offen sonst:** Turnstile-Schlüssel (Auftraggeber), Datei `uploads/uichemy/chat/index.php` (Überbleibsel der Dev-Seite) per FTP löschen, Favicon (Bildzeichen fehlt), ACF Pro löschen oder behalten, Bridge-Freigaben „Theme-Dateien schreiben“ und „Plugins installieren“ nach der Arbeit ausschalten, Impressum-Angaben.
