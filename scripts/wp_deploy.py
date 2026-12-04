@@ -6,6 +6,7 @@
     python3 scripts/wp_deploy.py --site perma pages      # Seiten aus wordpress/content anlegen/aktualisieren, Startseite setzen
     python3 scripts/wp_deploy.py --site perma seo        # Seitentitel und Meta-Beschreibungen für Yoast SEO setzen
     python3 scripts/wp_deploy.py --site perma cookies    # Cookie-Hinweis (CookieYes): Texte, Farben, Cookie-Liste
+    python3 scripts/wp_deploy.py --site perma branding   # Website-Logo und Website-Icon (PNG aus wordpress/content/branding)
     python3 scripts/wp_deploy.py --site perma all
 
 Zugangsdaten aus Umgebungsvariablen (nie ins Repo): WP_<SITE>_URL, WP_<SITE>_USER, WP_<SITE>_APP_PASSWORD,
@@ -222,10 +223,34 @@ def cookies(site: Site):
     print(f"CookieYes: Banner #{b['id']} ({lang}), {len(t['list'])} Cookie(s), Kategorien {', '.join(t['categories'])}")
 
 
+def upload_media(site: Site, file: Path, title: str, alt: str) -> int:
+    """Lädt eine Datei in die Mediathek, sofern es sie (gleicher Dateiname) noch nicht gibt; gibt die ID zurück."""
+    slug = file.stem
+    found = site.call("GET", "wp/v2/media", query={"slug": slug, "_fields": "id"})
+    if found:
+        return found[0]["id"]
+    headers = dict(site.headers, **{"Content-Type": "image/png", "Content-Disposition": f'attachment; filename="{file.name}"'})
+    req = urllib.request.Request(site.url + "/?" + urllib.parse.urlencode({"rest_route": "/wp/v2/media"}), method="POST",
+                                 headers=headers, data=file.read_bytes())
+    with urllib.request.urlopen(req, timeout=300) as r:
+        media = json.loads(r.read())
+    site.call("POST", f"wp/v2/media/{media['id']}", {"title": title, "alt_text": alt})
+    return media["id"]
+
+
+def branding(site: Site):
+    """Website-Logo und Website-Icon (Favicon) in den Einstellungen setzen."""
+    src = CONTENT / "branding"
+    logo = upload_media(site, src / "perma-mind-logo.png", "PERMA Mind Academy – Logo", "PERMA Mind Academy – We create wellbeing")
+    icon = upload_media(site, src / "perma-mind-icon.png", "PERMA Mind Academy – Website-Icon", "PERMA Mind Academy")
+    r = site.call("POST", "wp/v2/settings", {"site_logo": logo, "site_icon": icon})
+    print(f"Branding: Website-Logo #{r.get('site_logo')}, Website-Icon #{r.get('site_icon')}")
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--site", default="perma")
-    ap.add_argument("step", choices=["build", "install", "pages", "seo", "cookies", "all"])
+    ap.add_argument("step", choices=["build", "install", "pages", "seo", "cookies", "branding", "all"])
     a = ap.parse_args()
     if a.step in ("build", "all"):
         build()
@@ -237,3 +262,5 @@ if __name__ == "__main__":
         seo(Site(a.site))
     if a.step in ("cookies", "all"):
         cookies(Site(a.site))
+    if a.step in ("branding", "all"):
+        branding(Site(a.site))

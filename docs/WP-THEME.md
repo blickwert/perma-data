@@ -103,3 +103,7 @@ Seit Theme 0.12.1 (03.12.2026). Die Website setzt nur technisch notwendige Cooki
 - Schrift, Rundungen, Schatten: Abschnitt „Cookie-Hinweis“ in `assets/css/components.css` (eigenes CSS ist in CookieYes nur in der Bezahlversion möglich).
 - Einziges Cookie: `cookieyes-consent` (1 Jahr). Keine Einwilligungsprotokolle, kein Symbol zum erneuten Öffnen.
 - Kommen später Statistik, eingebettete Videos o. Ä. dazu: Kategorien wieder einblenden, Ablehnen-Knopf einschalten, Texte anpassen.
+
+## Website-Logo und Website-Icon
+
+Die Kopfzeile zeigt das Logo direkt aus dem Theme (`assets/images/logo.svg`). Zusätzlich sind in WordPress ein Website-Logo und ein Website-Icon (Favicon, App-Symbol) gesetzt, z. B. für Yoast (strukturierte Daten) und den Browser-Tab. Beide werden mit `node scripts/build_branding.js` aus `logo.svg` erzeugt (`wordpress/content/branding/perma-mind-logo.png` 1200 × 382, `perma-mind-icon.png` 512 × 512 mit der Bildmarke) und mit `python3 scripts/wp_deploy.py --site … branding` in die Mediathek geladen und eingestellt (vorhandene Dateien werden nicht doppelt hochgeladen).
