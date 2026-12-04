@@ -1,7 +1,7 @@
 <?php
 /**
  * Hero images: combines the two image blocks (desktop + mobile) into one responsive <picture>,
- * adds srcset (smaller theme variants), sizes, width/height and fetchpriority, so each device downloads
+ * adds srcset (smaller theme variants or the sizes of a media library image), sizes, width/height and fetchpriority, so each device downloads
  * one image in a fitting size as early as possible. In the editor both stay separate image blocks.
  *
  * @package PermaMind
@@ -28,7 +28,28 @@ final class HeroImage {
 		if ( ! preg_match( '/(^|\s)bw-hero(\s|$)/', $class ) || ! str_contains( $html, 'bw-hero__image--' ) ) {
 			return $html;
 		}
-		return self::combine( $html, [ self::class, 'srcset' ], [ ThemeImages::class, 'size' ] );
+		return self::combine(
+			$html,
+			static fn( string $url ): string => self::srcset( $url ) ?: self::media_srcset( $url ),
+			static fn( string $url ): ?array => ThemeImages::size( $url ) ?? self::media_size( $url )
+		);
+	}
+
+	/** srcset of a media library image ('' if the URL is not an attachment). */
+	public static function media_srcset( string $url ): string {
+		$id = attachment_url_to_postid( $url );
+		return $id ? (string) wp_get_attachment_image_srcset( $id, 'full' ) : '';
+	}
+
+	/**
+	 * Pixel size of a media library image.
+	 *
+	 * @return array{0: int, 1: int}|null
+	 */
+	public static function media_size( string $url ): ?array {
+		$id  = attachment_url_to_postid( $url );
+		$src = $id ? wp_get_attachment_image_src( $id, 'full' ) : false;
+		return $src ? [ (int) $src[1], (int) $src[2] ] : null;
 	}
 
 	/**

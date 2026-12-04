@@ -4,6 +4,7 @@
     python3 scripts/wp_deploy.py --site perma build      # ZIPs bauen (Theme, Plugin inkl. Admin-App)
     python3 scripts/wp_deploy.py --site perma install    # ZIPs installieren und aktivieren (überschreibt)
     python3 scripts/wp_deploy.py --site perma pages      # Seiten aus wordpress/content anlegen/aktualisieren, Startseite setzen
+                                                         # (Bilder in die Mediathek; im Backend geänderte Seiten bleiben, außer --force)
     python3 scripts/wp_deploy.py --site perma seo        # Seitentitel und Meta-Beschreibungen für Yoast SEO setzen
     python3 scripts/wp_deploy.py --site perma cookies    # Cookie-Hinweis (CookieYes): Texte, Farben, Cookie-Liste
     python3 scripts/wp_deploy.py --site perma branding   # Website-Logo und Website-Icon (PNG aus wordpress/content/branding)
@@ -14,6 +15,8 @@ WP_<SITE>_BRIDGE_KEY. Seiteninhalte enthalten {{home:/pfad}}; das Skript setzt d
 """
 import argparse
 import base64
+import hashlib
+import html
 import json
 import os
 import re
@@ -31,6 +34,7 @@ DIST = ROOT / "dist"
 THEME = ROOT / "wordpress/themes/perma-mind"
 PLUGIN = ROOT / "wordpress/plugins/bw-perma-forms"
 CONTENT = ROOT / "wordpress/content"
+HASH_KEY = "_bw_deploy_hash"  # Prüfwert des zuletzt übertragenen Seiteninhalts (Post-Meta)
 
 
 class Site:
@@ -89,21 +93,37 @@ def install(site: Site):
         print(f"{kind}: {r.get('stylesheet') or r.get('plugin')} {r.get('version')} aktiv={r.get('active')}")
 
 
-def pages(site: Site):
+def content_hash(text: str) -> str:
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+def pages(site: Site, force: bool = False):
+    """Seiten anlegen/aktualisieren. Eine Seite, die seit der letzten Übertragung im Backend geändert wurde
+    (Inhalt passt nicht mehr zum gespeicherten Prüfwert), wird übersprungen, außer mit --force."""
     index = json.loads((CONTENT / "pages.json").read_text("utf-8"))["pages"]
     front = 0
+    cache = {}
     for p in index:
         markup = (CONTENT / p["file"]).read_text("utf-8")
         markup = re.sub(r"\{\{home:([^}]*)\}\}", lambda m: site.url + m.group(1), markup)
+        markup = media_images(site, markup, cache)
         markup = re.sub(r"\{\{asset:([^}]*)\}\}", lambda m: f"{site.url}/wp-content/themes/perma-mind/{m.group(1)}", markup)
-        found = site.call("GET", "wp/v2/pages", query={"slug": p["slug"], "status": "publish,draft,private", "_fields": "id"})
+        found = site.call("GET", "wp/v2/pages", query={"slug": p["slug"], "status": "publish,draft,private", "context": "edit", "_fields": "id,content"})
         body = {"title": p["title"], "slug": p["slug"], "content": markup, "status": "publish", "template": p["template"]}
         if found:
-            r = site.call("POST", f"wp/v2/pages/{found[0]['id']}", body)
+            pid = found[0]["id"]
+            stored = site.call("GET", f"bw-bridge/v1/meta/{pid}", query={"keys": HASH_KEY})["meta"].get(HASH_KEY)
+            if stored and stored != content_hash(found[0]["content"]["raw"]) and not force:
+                print(f"{p['slug']:34} #{pid} im Backend geändert – übersprungen (--force überschreibt)")
+                if p["front_page"]:
+                    front = pid
+                continue
+            r = site.call("POST", f"wp/v2/pages/{pid}", body)
             state = "aktualisiert"
         else:
             r = site.call("POST", "wp/v2/pages", body)
             state = "angelegt"
+        site.call("POST", f"bw-bridge/v1/meta/{r['id']}", {"set": {HASH_KEY: content_hash(r["content"]["raw"])}, "delete": [], "dry_run": False})
         print(f"{p['slug']:34} #{r['id']} {state}")
         if p["front_page"]:
             front = r["id"]
@@ -229,13 +249,33 @@ def upload_media(site: Site, file: Path, title: str, alt: str) -> int:
     found = site.call("GET", "wp/v2/media", query={"slug": slug, "_fields": "id"})
     if found:
         return found[0]["id"]
-    headers = dict(site.headers, **{"Content-Type": "image/png", "Content-Disposition": f'attachment; filename="{file.name}"'})
+    mime = {".png": "image/png", ".webp": "image/webp", ".jpg": "image/jpeg", ".jpeg": "image/jpeg"}[file.suffix.lower()]
+    headers = dict(site.headers, **{"Content-Type": mime, "Content-Disposition": f'attachment; filename="{file.name}"'})
     req = urllib.request.Request(site.url + "/?" + urllib.parse.urlencode({"rest_route": "/wp/v2/media"}), method="POST",
                                  headers=headers, data=file.read_bytes())
     with urllib.request.urlopen(req, timeout=300) as r:
         media = json.loads(r.read())
     site.call("POST", f"wp/v2/media/{media['id']}", {"title": title, "alt_text": alt})
     return media["id"]
+
+
+IMAGE_BLOCK = re.compile(r'<!-- wp:image (\{.*?\}) -->(\s*<figure[^>]*>\s*(?:<a [^>]*>)?\s*)<img src="\{\{asset:assets/images/([^}]+\.(?:webp|png|jpe?g))\}\}"([^>]*?)/?>')
+
+
+def media_images(site: Site, markup: str, cache: dict) -> str:
+    """Bilder der Seiten (Theme-Dateien) in die Mediathek laden und die Bildblöcke darauf umstellen,
+    damit der Kunde sie im Editor austauschen kann. Icons und SVG-Logos bleiben im Theme."""
+    def repl(m):
+        attrs, head, name, rest = json.loads(m.group(1)), m.group(2), m.group(3), m.group(4)
+        alt = (re.search(r'alt="([^"]*)"', rest) or [None, ""])[1]
+        if name not in cache:
+            mid = upload_media(site, THEME / "assets/images" / name, Path(name).stem.replace("-", " ").capitalize(), html.unescape(alt))
+            cache[name] = (mid, site.call("GET", f"wp/v2/media/{mid}", query={"_fields": "source_url"})["source_url"])
+        mid, url = cache[name]
+        attrs = {"id": mid, **{k: v for k, v in attrs.items() if k != "id"}}
+        body = json.dumps(attrs, ensure_ascii=False, separators=(",", ":")).replace("--", "\\u002d\\u002d")
+        return f'<!-- wp:image {body} -->{head}<img src="{url}"{rest} class="wp-image-{mid}"/>'
+    return IMAGE_BLOCK.sub(repl, markup)
 
 
 def branding(site: Site):
@@ -250,6 +290,7 @@ def branding(site: Site):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--site", default="perma")
+    ap.add_argument("--force", action="store_true", help="pages: auch im Backend geänderte Seiten überschreiben")
     ap.add_argument("step", choices=["build", "install", "pages", "seo", "cookies", "branding", "all"])
     a = ap.parse_args()
     if a.step in ("build", "all"):
@@ -257,7 +298,7 @@ if __name__ == "__main__":
     if a.step in ("install", "all"):
         install(Site(a.site))
     if a.step in ("pages", "all"):
-        pages(Site(a.site))
+        pages(Site(a.site), a.force)
     if a.step in ("seo", "all"):
         seo(Site(a.site))
     if a.step in ("cookies", "all"):

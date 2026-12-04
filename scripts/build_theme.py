@@ -708,8 +708,11 @@ def nav():
 
 
 def header_bar(accent):
-    logo = "{{asset:assets/images/" + ("logo-white.svg" if accent else "logo.svg") + "}}"
-    return group(image(logo, "PERMA Mind Academy – We create wellbeing", "bw-header__logo", href=home("/"), lightbox=False)
+    if accent:  # weißes Logo auf Navy (Angebotsseiten) bleibt im Theme
+        logo = image("{{asset:assets/images/logo-white.svg}}", "PERMA Mind Academy – We create wellbeing", "bw-header__logo", href=home("/"), lightbox=False)
+    else:  # Website-Logo aus den Einstellungen (Mediathek), vom Kunden austauschbar
+        logo = f'<!-- wp:site-logo{j({"width": 180, "className": "bw-header__logo"})} /-->'
+    return group(logo
                  + nav()
                  + buttons(button("Zur Interessentenliste", "#interessentenliste", "light" if accent else None), cls="bw-header__cta"),
                  "bw-header__bar")
