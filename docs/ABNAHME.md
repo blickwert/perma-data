@@ -53,10 +53,10 @@ Details: `docs/WP-THEME.md`.
 
 Website läuft unter `https://www.perma-academy.at` (easyname, Server in Wien). BW WP Bridge als `--site permamindacademy` (Variablen `WP_PERMAMINDACADEMY_*`).
 
-- **Geprüft:** Bridge-Zugriff, alle Adressen auf der Live-Domain, Suchmaschinen zugelassen, `WP_DEBUG` aus, Permalinks `/%postname%/`, SSL für `www` und ohne `www` (gültig bis 02.01.2027), HSTS, HTTP/2, Zeitzone Wien.
+- **Geprüft:** Bridge-Zugriff, alle Adressen auf der Live-Domain, Suchmaschinen zugelassen (Seiten mit „index, follow“), ACF Pro gelöscht (04.12.2026), `WP_DEBUG` aus, Permalinks `/%postname%/`, SSL für `www` und ohne `www` (gültig bis 02.01.2027), HSTS, HTTP/2, Zeitzone Wien.
 - **Formulare:** Interessentenliste, Kontakt und Newsletter am 03.12.2026 live getestet: Versand an info@perma-academy.at, Eintrag in „PERMA Kontakte“, Double-Opt-in-Mail. Testeintrag gelöscht. Brevo-Webhook zeigt auf die Live-Adresse (IP des Servers in Brevo freigegeben).
 - **E-Mail-Adressen** (bei easyname, als Weiterleitungen eingerichtet am 04.12.2026): `info@perma-academy.at`, `martin@perma-academy.at`, `michael@perma-academy.at`. Ziele der Weiterleitungen stehen im easyname-Kundenbereich.
 - **Lighthouse** (04.12.2026, nach Leeren des Hoster-Caches): Startseite mobil Leistung 97–98, alle anderen Werte 100; AGB mobil und beide Seiten am Computer überall 100. LCP mobil 2,2–2,4 s, Serverantwort aus dem Cache etwa 0,25 s.
 - **Hoster-Cache:** easyname hält Seiten teils mehrere Stunden; nach Änderungen im Kundenbereich leeren (über die Bridge nicht möglich). Zum Prüfen ohne Cache `?x=1` an die Adresse hängen.
 - **Offen beim Hoster:** Adresse ohne `www` leitet vorläufig (302) über `http://www…` weiter statt dauerhaft (301) direkt auf `https://www.perma-academy.at`; Schriften ohne Cache-Dauer, Bilder nur ein Tag.
-- **Offen sonst:** Turnstile-Schlüssel (Auftraggeber), Datei `uploads/uichemy/chat/index.php` (Überbleibsel der Dev-Seite) per FTP löschen, Favicon (Bildzeichen fehlt), ACF Pro löschen oder behalten, Bridge-Freigaben „Theme-Dateien schreiben“ und „Plugins installieren“ nach der Arbeit ausschalten, Impressum-Angaben.
+- **Offen sonst:** Turnstile-Schlüssel (Auftraggeber), Datei `uploads/uichemy/chat/index.php` (Überbleibsel der Dev-Seite) per FTP löschen, Favicon (Bildzeichen fehlt), Bridge-Freigaben „Theme-Dateien schreiben“ und „Plugins installieren“ nach der Arbeit ausschalten, Impressum-Angaben.
