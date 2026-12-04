@@ -5,7 +5,7 @@
  * Categories: perma-mind
  * Inserter: false
  *
- * AUTO-GENERIERT von scripts/build_theme.py – nicht von Hand ändern.
+ * Von Hand gepflegt (Fehlerseite des Themes).
  *
  * @package PermaMind
  */

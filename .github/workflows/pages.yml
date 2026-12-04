@@ -2,7 +2,7 @@ name: Design-Vorschau (GitHub Pages, deaktiviert)
 
 # Die statischen Vorschauen (v1, v2, v2b) sind seit der WordPress-Umsetzung deaktiviert,
 # damit Inhalte nicht doppelt gepflegt werden. Der Workflow veröffentlicht nur noch einen Hinweis
-# (alle Adressen, auch alte Links, zeigen ihn). Die Dateien in design/ bleiben als Quelle für das Theme.
+# (alle Adressen, auch alte Links, zeigen ihn). Die Vorschau-Dateien sind seit 04.12.2026 aus dem Repo entfernt (Commit f68337c).
 
 on:
   workflow_dispatch:

@@ -12,7 +12,7 @@ namespace BW\PermaMind;
 final class Theme {
 
 	public const SLUG    = 'perma-mind';
-	public const VERSION = '0.13.0';
+	public const VERSION = '0.14.0';
 
 	private static ?Theme $instance = null;
 
@@ -49,7 +49,6 @@ final class Theme {
 
 	public function register(): void {
 		register_block_pattern_category( self::SLUG, [ 'label' => __( 'PERMA Mind: Abschnitte', 'perma-mind' ) ] );
-		register_block_pattern_category( self::SLUG . '-pages', [ 'label' => __( 'PERMA Mind: Seiten', 'perma-mind' ) ] );
 		BlockStyles::register();
 	}
 

@@ -1,5 +1,7 @@
 # Arbeitsanweisung: WordPress-Umsetzung (Block-Theme + Formular-Plugin)
 
+> **Historisch (erledigt).** Seit 04.12.2026 gilt: Inhalte nur live in WordPress, im Repo nur Theme, Plugin und Doku (siehe `CLAUDE.md`, `docs/AENDERUNGEN.md`). Die hier genannten Inhaltsquellen (`design/v2b/`, `scripts/v2b_content.py`, `wordpress/content/`) sind entfernt; nachschlagbar im Commit `f68337c`.
+
 Diese Datei ist die Aufgabe für die nächste Session. Sie enthält alle Entscheidungen, die mit dem Auftraggeber (David, Blickwert) bereits geklärt sind. Nicht neu verhandeln, sondern umsetzen; nur echte Lücken nachfragen.
 
 ## 1. Ziel
