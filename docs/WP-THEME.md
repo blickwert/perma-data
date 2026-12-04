@@ -88,7 +88,7 @@ Neue Bilder: Querformat mindestens 2000 px breit, Mitte ruhig (Textkasten); Hoch
 
 Maßnahmen (Theme 0.5.0, Plugin 0.3.0):
 - Hero-Bild mit `fetchpriority="high"`, `srcset` aus kleineren Fassungen (`<name>-<breite>.webp`, erzeugt von `scripts/build_theme.py`, Varianten in `HERO_VARIANTS`), `sizes`, `width`/`height` (`src/HeroImage.php`).
-- Theme-Bilder (Logos) mit `width`/`height`, Footer-Logo nachgeladen (`src/ThemeImages.php`).
+- Theme-Bilder (SVG-Logos) mit `width`/`height`, Footer-Logo nachgeladen (`src/ThemeImages.php`); Fotos aus der Mediathek bekommen das von WordPress.
 - `tokens.css` direkt in der Seite statt als eigene Datei.
 - Das Plugin entfernt Skript und CSS des Brevo-Plugins im Frontend; damit fällt jQuery weg (Filter `bw_perma_forms_keep_brevo_frontend`).
 - Etiketten (`bw-chip`) auf Kontrast ≥ 4,5:1: Schrift `navy_dark` auf Blau und Orange, Hintergrund `purple_dark` (neuer Token, Lila 9 % dunkler) bei Lila.
@@ -106,4 +106,10 @@ Seit Theme 0.12.1 (03.12.2026). Die Website setzt nur technisch notwendige Cooki
 
 ## Website-Logo und Website-Icon
 
-Die Kopfzeile zeigt das Logo direkt aus dem Theme (`assets/images/logo.svg`). Zusätzlich sind in WordPress ein Website-Logo und ein Website-Icon (Favicon, App-Symbol) gesetzt, z. B. für Yoast (strukturierte Daten) und den Browser-Tab. Beide werden mit `node scripts/build_branding.js` aus `logo.svg` erzeugt (`wordpress/content/branding/perma-mind-logo.png` 1200 × 382, `perma-mind-icon.png` 512 × 512 mit der Bildmarke) und mit `python3 scripts/wp_deploy.py --site … branding` in die Mediathek geladen und eingestellt (vorhandene Dateien werden nicht doppelt hochgeladen).
+Seit Theme 0.13.0 zeigt die Kopfzeile das **Website-Logo** aus den Einstellungen (Block „Website-Logo“, `core/site-logo`); der Kunde tauscht es unter Design › Editor oder in den Website-Einstellungen. Nur die Kopfzeile der Angebotsseiten (weißes Logo auf Navy) und das weiße Logo in der Fußzeile kommen weiter aus dem Theme (`logo-white.svg`, im Website-Editor austauschbar). Website-Logo und Website-Icon (Favicon, App-Symbol) werden mit `node scripts/build_branding.js` aus `logo.svg` erzeugt (`wordpress/content/branding/perma-mind-logo.png` 1200 × 382, `perma-mind-icon.png` 512 × 512 mit der Bildmarke) und mit `python3 scripts/wp_deploy.py --site … branding` in die Mediathek geladen und eingestellt (vorhandene Dateien werden nicht doppelt hochgeladen).
+
+## Bilder in der Mediathek
+
+Seit 04.12.2026 liegen alle Fotos der Seiten (Hero quer und hoch, Trainerporträts, Fotos in den Profilen, Kongressfotos) in der **Mediathek**, damit der Kunde sie im Editor über „Ersetzen“ austauschen kann. Quelle bleibt `assets/images/` im Theme: `wp_deploy.py pages` lädt jedes dort referenzierte Rasterbild (WebP/PNG/JPG) einmal hoch (Erkennung über den Dateinamen, keine Doppelten), übernimmt den Alt-Text und stellt den Bildblock auf das Medium um (`"id"` im Block, Klasse `wp-image-<id>`). WordPress erzeugt dann die Bildgrößen und `srcset`. Der Hero (`src/HeroImage.php`) nimmt für das `<picture>` die Größen aus der Mediathek, falls das Bild kein Theme-Bild ist. Icons (`bw/icon`) und die SVG-Logos bleiben im Theme.
+
+**Änderungen des Kunden schützen:** `wp_deploy.py pages` speichert nach jeder Übertragung einen Prüfwert des Seiteninhalts (Post-Meta `_bw_deploy_hash`). Wurde eine Seite seither im Backend geändert (Bild getauscht, Text bearbeitet), wird sie übersprungen und gemeldet; `--force` überschreibt trotzdem. Änderungen aus dem Backend vorher ins Repo (`scripts/v2b_content.py`, `content/`) übernehmen.
