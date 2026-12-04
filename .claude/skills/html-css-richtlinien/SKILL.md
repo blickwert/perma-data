@@ -31,7 +31,7 @@ Alle Werte kommen aus Variablen im `:root`. Im restlichen CSS stehen **keine** H
 Phase 1 (Design-Vorschau): Die Tokens tragen konkrete Werte aus dem Corporate Design (`tokens/tokens.v2.json`, erzeugt `tokens.css`). Schriftnamen und Hex-Codes stehen **nur** dort im `:root`.
 Phase 2 (WordPress-Block-Theme): Aus derselben Token-Datei entsteht `theme.json`. Die `--bw-*`-Variablen zeigen dann auf die WordPress-Presets (`--bw-color-text: var(--wp--preset--color--navy)` usw.), damit das Komponenten-CSS unverändert weiterläuft. Schriften liegen lokal im Theme (`fontFace`), nie auf fremden Servern.
 
-Das Beispiel zeigt das Prinzip. Die Stylesheets liegen in `design/v2/styles.css` bzw. `design/v2b/styles.css` (Komponenten, mobile-first, Breakpoints 561/821/1001 px). Maßgeblich sind die bestehenden Tokens in `design/v2/tokens.css` (`--bw-*`, Quelle `tokens/tokens.v2.json`); neue Tokens (z. B. Spacing, Radius) werden dort ergänzt.
+Das Beispiel zeigt das Prinzip. Das Stylesheet liegt in `wordpress/themes/perma-mind/assets/css/components.css` (Komponenten, mobile-first, Breakpoints 561/821/1001 px). Maßgeblich sind die bestehenden Tokens in `design/v2/tokens.css` (`--bw-*`, Quelle `tokens/tokens.v2.json`); neue Tokens (z. B. Spacing, Radius) werden dort ergänzt.
 
 ```css
 :root {

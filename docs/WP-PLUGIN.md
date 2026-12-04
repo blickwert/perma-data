@@ -57,10 +57,10 @@ Regeln beim Zusammenführen: Namen und Beruf werden nur mit nicht leeren Werten 
 ## Übertragung
 
 ```bash
-python3 scripts/wp_deploy.py --site perma all   # ZIPs bauen, per BW WP Bridge installieren, Seiten anlegen, SEO-Felder (Yoast) setzen
+python3 scripts/wp_deploy.py --site permamindacademy all   # Theme- und Plugin-ZIP bauen und per BW WP Bridge installieren
 ```
 
-Zugangsdaten kommen aus `WP_PERMA_*` (Umgebung), nie aus dem Repo. Die ZIPs landen in `dist/` (nicht im Git).
+Zugangsdaten kommen aus `WP_PERMAMINDACADEMY_*` (Umgebung), nie aus dem Repo. Die ZIPs landen in `dist/` (nicht im Git).
 
 ## Entwicklung
 
@@ -74,7 +74,7 @@ python3 scripts/build-i18n.py            # deutsche Übersetzung (.po -> .mo + J
 
 `free/build/`, `vendor/` und `node_modules/` sind nicht im Git; vor dem Einspielen `npm run build` ausführen und den Ordner `free/` als `bw-perma-forms` zippen.
 
-Formulartexte stehen in den Modulen (`InterestListModule`, `ContactModule`, `NewsletterModule`) und folgen `scripts/v2b_content.py`; bei Textänderungen beide anpassen.
+Die Formulare legt das Plugin beim ersten Aufruf mit den Texten aus den Modulen an (`InterestListModule`, `ContactModule`, `NewsletterModule`). Danach gehören sie zu Contact Form 7 in der Datenbank: Texte live ändern (Formular › Bearbeiten) und in `docs/AENDERUNGEN.md` eintragen.
 
 ## Geprüft (Playground, PHP 8.3, WordPress aktuell, CF7 6.2.5)
 

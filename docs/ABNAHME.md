@@ -1,5 +1,7 @@
 # Abnahme WordPress-Umsetzung (Phase 4)
 
+> Seit 04.12.2026 werden Inhalte nur noch live gepflegt (siehe `CLAUDE.md`). Hier genannte Inhaltsdateien (`content/`, `scripts/v2b_content.py`, `wordpress/content/`, `design/v2b/`) sind aus dem Repo entfernt; nachschlagbar im Commit `f68337c`. Inhaltliche Änderungen stehen in `AENDERUNGEN.md`.
+
 Stand: 23. November 2026. Dev-Installation `https://dev.blickwert.at/wp/2604-perma/`, Theme `perma-mind` 0.5.1, Plugin `bw-perma-forms` 0.3.0, WordPress 7.1.5, PHP 8.3, Contact Form 7 6.2.5, Yoast SEO, Brevo-Plugin.
 
 ## Ergebnis
@@ -60,5 +62,5 @@ Website läuft unter `https://www.perma-academy.at` (easyname, Server in Wien). 
 - **Hoster-Cache:** easyname hält Seiten teils mehrere Stunden; nach Änderungen im Kundenbereich leeren (über die Bridge nicht möglich). Zum Prüfen ohne Cache `?x=1` an die Adresse hängen.
 - **Offen beim Hoster:** Adresse ohne `www` leitet vorläufig (302) über `http://www…` weiter statt dauerhaft (301) direkt auf `https://www.perma-academy.at`; Schriften ohne Cache-Dauer, Bilder nur ein Tag.
 - **Turnstile:** Schlüssel am 04.12.2026 eingetragen. Formulare ohne gültige Turnstile-Prüfung werden abgewiesen (Test aus der Cloud-Umgebung: „spam“, weil Cloudflare von dort nicht erreichbar ist). Der Versand mit Turnstile wird im normalen Browser geprüft.
-- **Website-Logo und Website-Icon** (04.12.2026): PNGs aus `logo.svg` (`node scripts/build_branding.js` → `wordpress/content/branding/`), übertragen mit `wp_deploy.py … branding`. Das Icon ist die Bildmarke (fünf Bögen). Seit 04.12.2026 liegen auch alle Fotos in der Mediathek und die Kopfzeile zeigt das Website-Logo, damit der Kunde Bilder selbst tauschen kann (siehe `WP-THEME.md`, „Bilder in der Mediathek“). Icons bleiben im Theme.
+- **Website-Logo und Website-Icon, Fotos** (04.12.2026): in der Mediathek, die Kopfzeile zeigt das Website-Logo, das Icon ist die Bildmarke (fünf Bögen). Der Kunde kann Bilder selbst tauschen (siehe `WP-THEME.md`, „Bilder und Logos“). Icons bleiben im Theme.
 - **Offen sonst:** Datei `uploads/uichemy/chat/index.php` (Überbleibsel der Dev-Seite) per FTP löschen, Bridge-Freigaben „Theme-Dateien schreiben“ und „Plugins installieren“ nach der Arbeit ausschalten, Impressum-Angaben.
